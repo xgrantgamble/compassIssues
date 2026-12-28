@@ -448,7 +448,8 @@ def daily_dates(sport):
     return sorted((m[1] for f in os.listdir(folder) if (m := name.match(f))), reverse=True)
 
 
-@app.route("/<any(nba, nhl):sport>")
+@app.route("/nba", defaults={"sport": "nba"})
+@app.route("/nhl", defaults={"sport": "nhl"})
 def daily_index(sport):
     return render_template_string("""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Compass {{ sport.upper() }} — Archive</title>
@@ -458,7 +459,8 @@ a{color:#1B3A6B;display:block;padding:8px 0}</style></head><body><h1>Compass {{ 
 {% else %}<p>No editions published yet.</p>{% endfor %}</body></html>""", sport=sport, dates=daily_dates(sport))
 
 
-@app.route("/<any(nba, nhl):sport>/latest")
+@app.route("/nba/latest", defaults={"sport": "nba"})
+@app.route("/nhl/latest", defaults={"sport": "nhl"})
 def daily_latest(sport):
     dates = daily_dates(sport)
     if not dates:
@@ -466,7 +468,8 @@ def daily_latest(sport):
     return redirect(f"/{sport}/{dates[0]}")
 
 
-@app.route("/<any(nba, nhl):sport>/<day>")
+@app.route("/nba/<day>", defaults={"sport": "nba"})
+@app.route("/nhl/<day>", defaults={"sport": "nhl"})
 def daily_edition(sport, day):
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", day):
         abort(404)
