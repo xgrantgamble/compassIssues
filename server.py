@@ -437,6 +437,43 @@ def nfl_edition(season, week):
     return send_from_directory(NFL_DIR, f"compass_nfl_{season}_week{week:02d}.html")
 
 
+# ── NBA and NHL (daily) ───────────────────────────────────────
+# Same idea as NFL: a folder per sport, served under /<sport>/.
+def daily_dates(sport):
+    """['2026-12-27', ...] newest first."""
+    folder = os.path.join(os.path.dirname(__file__), f"{sport}_issues")
+    if not os.path.exists(folder):
+        return []
+    name = re.compile(rf"^compass_{sport}_(\d{{4}}-\d{{2}}-\d{{2}})\.html$")
+    return sorted((m[1] for f in os.listdir(folder) if (m := name.match(f))), reverse=True)
+
+
+@app.route("/<any(nba, nhl):sport>")
+def daily_index(sport):
+    return render_template_string("""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Compass {{ sport.upper() }} — Archive</title>
+<style>body{font-family:sans-serif;max-width:480px;margin:0 auto;padding:40px 20px;background:#F7F5F0;color:#111}
+a{color:#1B3A6B;display:block;padding:8px 0}</style></head><body><h1>Compass {{ sport.upper() }}</h1>
+{% for d in dates %}<a href="/{{ sport }}/{{ d }}">{{ d }}</a>
+{% else %}<p>No editions published yet.</p>{% endfor %}</body></html>""", sport=sport, dates=daily_dates(sport))
+
+
+@app.route("/<any(nba, nhl):sport>/latest")
+def daily_latest(sport):
+    dates = daily_dates(sport)
+    if not dates:
+        abort(404)
+    return redirect(f"/{sport}/{dates[0]}")
+
+
+@app.route("/<any(nba, nhl):sport>/<day>")
+def daily_edition(sport, day):
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", day):
+        abort(404)
+    folder = os.path.join(os.path.dirname(__file__), f"{sport}_issues")
+    return send_from_directory(folder, f"compass_{sport}_{day}.html")
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5001))
     app.run(host="0.0.0.0", port=port)
