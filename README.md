@@ -20,6 +20,7 @@ compass-issues/
 - `/` — Archive index
 - `/latest` — Redirect to most recent edition
 - `/{YYYY-MM-DD}` — Serve a specific edition
+- `/nfl`, `/nba`, `/nhl` — Other sports: archive, `/latest`, and each edition
 
 ## Deployment
 
