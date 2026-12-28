@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+  <div class="header">
+    <div class="header-inner">
+      <img src="/static/Compass800.png" alt="Compass" class="logo-img">
+      <div class="brand-tagline">Sports Analytics</div>
+    </div>
+  </div>
+
+  <main class="content">
+    <nav class="sport-grid">
+      {% for sport in sports %}
+      <a class="sport-card" href="/{{ sport.key }}">
+        <span class="sport-name">{{ sport.name }}</span>
+        <span class="sport-season">{{ sport.season_label or "Coming soon" }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+  </main>
+{% endblock %}

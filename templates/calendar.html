@@ -1,0 +1,48 @@
+{% extends "sport.html" %}
+{% block archive %}
+  <div class="months-row">
+    {% for month in months %}
+    <button class="month-btn{% if loop.first %} active{% endif %}" data-cal="cal-{{ month.id }}">{{ month.name }}</button>
+    {% endfor %}
+  </div>
+
+  {% for month in months %}
+  <div class="calendar-container{% if loop.first %} open{% endif %}" id="cal-{{ month.id }}">
+    <div class="calendar-wrap">
+      <div class="cal-header">{{ month.name }} {{ month.year }}</div>
+      <table class="cal-grid">
+        <thead>
+          <tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr>
+        </thead>
+        <tbody>
+          {% for week in month.weeks %}
+          <tr>
+            {% for day in week %}
+            <td>
+              {% if day == 0 %}
+                <span class="cal-day no-edition">&nbsp;</span>
+              {% elif day in month.links %}
+                <a class="cal-day has-edition" href="{{ month.links[day] }}" target="_blank" rel="noopener">{{ day }}</a>
+              {% else %}
+                <span class="cal-day no-edition">{{ day }}</span>
+              {% endif %}
+            </td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+
+  <script>
+    document.querySelectorAll('.month-btn').forEach(btn => btn.addEventListener('click', () => {
+      const cal = document.getElementById(btn.dataset.cal);
+      const opening = !cal.classList.contains('open');
+      document.querySelectorAll('.calendar-container, .month-btn').forEach(el => el.classList.remove('open', 'active'));
+      cal.classList.toggle('open', opening);
+      btn.classList.toggle('active', opening);
+    }));
+  </script>
+{% endblock %}

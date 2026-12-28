@@ -1,0 +1,15 @@
+{% extends "sport.html" %}
+{% block archive %}
+  {% for heading, weeks in rounds %}
+  <h2 class="round-heading">{{ heading }}</h2>
+  <div class="week-grid">
+    {% for label, url in weeks %}
+    {% if url %}
+    <a class="week" href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>
+    {% else %}
+    <span class="week">{{ label }}</span>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% endfor %}
+{% endblock %}
