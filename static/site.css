@@ -1,0 +1,213 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:#F7F5F0; color:#111; min-height:100vh; display:flex; flex-direction:column; }
+
+/* ── HEADER ── */
+.header {
+  padding: 52px 40px 44px;
+  text-align: center;
+  background: #F7F5F0;
+  border-bottom: 1px solid #E0DDD6;
+}
+.header-inner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.logo-img {
+  width: 160px;
+  height: auto;
+  background: #F7F5F0;
+  mix-blend-mode: multiply;
+}
+.brand-tagline {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #6B6860;
+  margin-top: -8px;
+}
+.latest-btn {
+  display: inline-block;
+  background: #1B3A6B;
+  color: #fff;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  text-decoration: none;
+  margin-top: 4px;
+}
+.latest-btn:hover { background: #162f58; }
+
+/* ── CONTENT ── */
+.content {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 52px 40px;
+  flex: 1;
+}
+.year-block { margin-bottom: 52px; }
+.year-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 600;
+  color: #111111;
+  line-height: 1;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #E0DDD6;
+  padding-bottom: 16px;
+}
+
+/* ── MONTH BUTTONS ── */
+.months-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.month-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1B3A6B;
+  background: none;
+  border: 1px solid #1B3A6B;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.month-btn:hover, .month-btn.active {
+  background: #1B3A6B;
+  color: #fff;
+}
+
+/* ── CALENDAR ── */
+.calendar-container {
+  display: none;
+  margin-bottom: 8px;
+}
+.calendar-container.open { display: block; }
+
+.calendar-wrap {
+  background: #fff;
+  border: 1px solid #E0DDD6;
+  padding: 20px 24px 16px;
+  display: inline-block;
+}
+.cal-header {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #6B6860;
+  margin-bottom: 14px;
+}
+.cal-grid {
+  border-collapse: collapse;
+}
+.cal-grid th {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9B9890;
+  padding: 0 0 8px;
+  text-align: center;
+  font-weight: 400;
+  width: 36px;
+}
+.cal-grid td {
+  text-align: center;
+  padding: 2px;
+}
+.cal-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 2px;
+}
+.cal-day.no-edition {
+  color: #C8C5BE;
+}
+a.cal-day.has-edition {
+  color: #1B3A6B;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.12s;
+}
+a.cal-day.has-edition:hover {
+  background: #E8EDF5;
+}
+
+.empty-msg {
+  color: #6B6860;
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: #111111;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.footer-btn {
+  display: inline-block;
+  background: #1B3A6B;
+  color: #fff;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  text-decoration: none;
+}
+.footer-btn:hover { background: #162f58; }
+
+@media (max-width: 600px) {
+  .content { padding: 32px 20px; }
+  .header { padding: 36px 20px 32px; }
+  .logo-img { width: 120px; }
+}
+
+/* ── HOME GRID ── */
+.sport-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; max-width:640px; margin:0 auto; }
+.sport-card { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; aspect-ratio:4/3;
+  background:#fff; border:1px solid #E0DDD6; text-decoration:none; color:#111; text-align:center; padding:12px; }
+.sport-card:hover, .sport-card:focus-visible { border-color:#1B3A6B; background:#E8EDF5; }
+.sport-name { font-family:'Playfair Display', serif; font-size:40px; line-height:1; }
+.sport-season { font-family:'DM Mono', monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#6B6860; }
+
+/* ── SPORT PAGE ── */
+.home-btn { position:absolute; top:16px; left:16px; font-family:'DM Mono', monospace; font-size:10px; letter-spacing:2px;
+  text-transform:uppercase; color:#1B3A6B; border:1px solid #1B3A6B; padding:8px 14px; text-decoration:none; }
+.home-btn:hover { background:#1B3A6B; color:#fff; }
+.actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+.latest-btn.outline { background:none; color:#1B3A6B; border:1px solid #1B3A6B; }
+.latest-btn.outline:hover { background:#E8EDF5; }
+
+/* ── NFL WEEKS ── */
+.round-heading { font-family:'DM Mono', monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#6B6860; margin:0 0 12px; }
+.week-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(104px,1fr)); gap:8px; margin-bottom:32px; }
+.week { background:#fff; border:1px solid #E0DDD6; padding:14px 6px; text-align:center; font-size:13px; font-weight:600; }
+span.week { color:#C8C5BE; font-weight:500; }
+a.week { color:#1B3A6B; text-decoration:none; }
+a.week:hover { background:#E8EDF5; border-color:#1B3A6B; }
+
+@media (max-width: 600px) {
+  .header { padding-top: 64px; }
+  .sport-grid { gap:10px; }
+  .sport-name { font-size:30px; }
+}

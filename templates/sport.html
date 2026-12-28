@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Compass {{ name }} — Archive{% endblock %}
+{% block body %}
+  <div class="header" style="position:relative;">
+    <a href="/" class="home-btn">← Home</a>
+    <div class="header-inner">
+      <img src="/static/Compass800.png" alt="Compass" class="logo-img">
+      <div class="brand-tagline">Sports Analytics · {{ name }} Edition</div>
+      <div class="actions">
+        {% if latest_url %}
+        <a href="{{ latest_url }}" class="latest-btn" target="_blank" rel="noopener">Latest Edition →</a>
+        {% endif %}
+        <a href="{{ tracker_url }}" class="latest-btn outline" target="_blank" rel="noopener">{{ name }} Stats Tracker →</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="content">
+    {% if not season_label %}
+      <p class="empty-msg">No editions published yet.</p>
+    {% else %}
+      <div class="year-block">
+        <h1 class="year-heading">{{ season_label }}</h1>
+        {% block archive %}{% endblock %}
+      </div>
+    {% endif %}
+  </main>
+{% endblock %}

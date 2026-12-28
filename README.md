@@ -17,10 +17,18 @@ compass-issues/
 
 ## Routes
 
-- `/` — Archive index
-- `/latest` — Redirect to most recent edition
-- `/{YYYY-MM-DD}` — Serve a specific edition
-- `/nfl`, `/nba`, `/nhl` — Other sports: archive, `/latest`, and each edition
+- `/` — Home page, one tile per sport
+- `/mlb`, `/nfl`, `/nba`, `/nhl` — Current season's archive and stat tracker link
+- `/latest`, `/{YYYY-MM-DD}` — MLB latest and specific edition
+- `/nfl/latest`, `/nfl/{season}-week-{n}` — NFL editions
+- `/nba/latest`, `/nba/{YYYY-MM-DD}` (same for `nhl`) — Daily editions
+
+## Seasons
+
+A sport page shows only the newest season that has an issue. MLB starts a season
+at its first issue with game recaps, NFL uses the season in the filename, and
+NBA and NHL seasons run from September to August. Old issues stay in their
+folders and their links keep working.
 
 ## Deployment
 
