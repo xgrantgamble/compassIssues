@@ -399,6 +399,44 @@ def serve_edition(date_str):
     return send_from_directory(ISSUES_DIR, filename)
 
 
+# ── NFL (weekly) ──────────────────────────────────────────────
+# Kept in its own folder so the MLB archive and /latest never see these files.
+NFL_DIR = os.path.join(os.path.dirname(__file__), "nfl_issues")
+NFL_FILE = re.compile(r"^compass_nfl_(\d{4})_week(\d{2})\.html$")
+
+
+def nfl_slugs():
+    """['2026-week-16', ...] newest first."""
+    if not os.path.exists(NFL_DIR):
+        return []
+    found = sorted((m.groups() for f in os.listdir(NFL_DIR) if (m := NFL_FILE.match(f))),
+                   reverse=True)
+    return [f"{season}-week-{int(week)}" for season, week in found]
+
+
+@app.route("/nfl")
+def nfl_index():
+    return render_template_string("""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Compass NFL — Archive</title>
+<style>body{font-family:sans-serif;max-width:480px;margin:0 auto;padding:40px 20px;background:#F7F5F0;color:#111}
+a{color:#1B3A6B;display:block;padding:8px 0}</style></head><body><h1>Compass NFL</h1>
+{% for s in slugs %}<a href="/nfl/{{ s }}">{{ s.replace("-week-", " season, week ") }}</a>
+{% else %}<p>No editions published yet.</p>{% endfor %}</body></html>""", slugs=nfl_slugs())
+
+
+@app.route("/nfl/latest")
+def nfl_latest():
+    slugs = nfl_slugs()
+    if not slugs:
+        abort(404)
+    return redirect(f"/nfl/{slugs[0]}")
+
+
+@app.route("/nfl/<int:season>-week-<int:week>")
+def nfl_edition(season, week):
+    return send_from_directory(NFL_DIR, f"compass_nfl_{season}_week{week:02d}.html")
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5001))
     app.run(host="0.0.0.0", port=port)
