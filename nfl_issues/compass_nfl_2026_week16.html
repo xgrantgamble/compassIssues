@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compass NFL · Week 16, 2026</title>
+<style>
+body{margin:0;padding:2rem 1rem;background:#D8D5CE;font-family:'DM Sans',Helvetica,Arial,sans-serif;color:#111}
+.wrap{max-width:660px;margin:0 auto;background:#F7F5F0;box-shadow:0 2px 24px rgba(0,0,0,.10)}
+.mono,th,.tabs label,.tag{font-family:'DM Mono',ui-monospace,Menlo,monospace}
+.head{background:#1B3A6B;color:#fff}
+.head .top{display:flex;justify-content:space-between;align-items:center;padding:18px 32px 14px}
+.head img{height:58px;mix-blend-mode:screen;display:block}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.65)}
+nav{display:flex;gap:18px;padding:0 32px;border-top:1px solid rgba(255,255,255,.1)}
+nav a{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7);text-decoration:none;padding:10px 0}
+.strip{background:#152E56;color:#fff;padding:10px 32px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.strip span+span{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:400}
+.pad{padding:0 32px 28px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;padding:22px 0 11px;margin:0 0 16px;border-bottom:2px solid #111}
+h3{font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin:22px 0 6px}
+.note{font-size:11px;color:#6B6860;line-height:1.7;margin-bottom:12px}
+.box{background:#fff;border:1px solid #E0DDD6;margin-bottom:14px}
+.score{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E0DDD6;padding:12px 16px;gap:12px}
+.score .names{font-size:14px;font-weight:600;line-height:1.4}
+.score .venue{font-size:9px;color:#6B6860;margin-top:4px}
+.pts{display:flex;gap:18px;text-align:center}
+.pts div{font-size:22px;font-weight:600}
+.pts small{display:block;font-size:8px;letter-spacing:2px;color:#6B6860}
+.win{color:#1A6B3C}
+.sides{display:grid;grid-template-columns:1fr 1fr}
+.side{padding:12px 16px;min-width:0}
+.side+.side{border-left:1px solid #E0DDD6}
+.label{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#6B6860;margin:8px 0 4px}
+.name{font-size:13px;font-weight:600}
+.line{font-size:10px;background:#F7F5F0;padding:3px 7px;margin-top:3px}
+.perf{background:#EEF4FF;border-left:2px solid #1B3A6B;padding:5px 8px}
+.perf div{font-size:11px;font-weight:500;margin:3px 0}
+.perf span{display:block;font-size:9px;color:#1B3A6B;font-weight:400}
+.take{margin-top:8px;padding-top:7px;border-top:1px solid #E0DDD6;font-size:11px;line-height:1.6}
+.ph{color:#9B9890;font-style:italic}
+.tabs input{position:absolute;opacity:0}
+.tabs label{display:inline-block;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:7px 12px;border:1px solid #D0CCC4;background:#fff;cursor:pointer}
+.tabs input:checked+label{background:#111;color:#fff}
+.tabs input:focus-visible+label{outline:2px solid #1B3A6B}
+.tabs .panel{display:none;margin-top:8px}
+.tabs input.i-l3:checked~.p-l3{display:block}
+.tabs input.i-l5:checked~.p-l5{display:block}
+.tabs input.i-season:checked~.p-season{display:block}
+
+table{width:100%;border-collapse:collapse;border:1px solid #D0CCC4;background:#fff;font-size:11px}
+th{background:#1B3A6B;color:#fff;font-size:8px;letter-spacing:1px;text-transform:uppercase;font-weight:500;padding:7px 5px;text-align:right}
+td{padding:6px 5px;text-align:right;border-bottom:1px solid #E0DDD6;white-space:nowrap}
+th.l,td.l{text-align:left}
+tr.Hot td{background:#E8F2EC}
+tr.Cold td{background:#F5EAE8}
+.tag{font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;background:#EFECE6;color:#6B6860}
+.tag.Hot{background:#D5EADD;color:#1A6B3C}
+.tag.Cold{background:#F0D9D5;color:#C13B2A}
+.ins{background:#fff;border-left:2px solid #1A6B3C;padding:10px 16px;margin-bottom:10px;font-size:12px;line-height:1.7}
+.ins.Cold{border-color:#C13B2A}
+.tracker{display:block;background:#1B3A6B;color:#fff;text-align:center;padding:14px;margin-top:22px;font-size:12px;font-weight:600;text-decoration:none}
+.tracker.off{background:#EFECE6;color:#6B6860;border:1px dashed #B8B4AA}
+footer{padding:16px 32px;font-size:10px;color:#6B6860;border-top:1px solid #E0DDD6;line-height:1.7}
+footer a{color:#1B3A6B}
+@media (max-width:600px){
+ body{padding:0}
+ .pad,.head .top,nav,.strip,footer{padding-left:12px;padding-right:12px}
+ .sides{grid-template-columns:1fr}
+ .side+.side{border-left:none;border-top:2px solid #E0DDD6}
+ table{font-size:10px}
+ th,td{padding:5px 2px}
+ th{letter-spacing:0;font-size:7px}
+ .tag{padding:1px 3px;letter-spacing:0;font-size:7px}
+ }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head">
+  <div class="top">
+    <img src="https://raw.githubusercontent.com/xgrantgamble/compassIssues/main/assets/CompassLogoV1.png" alt="Compass">
+    <div class="kicker mono">NFL Recaps</div>
+  </div>
+  <nav class="mono"><a href="#recaps">Recaps</a><a href="#rankings">Rankings</a><a href="#insights">Insights</a><a href="#injuries">Injuries</a></nav>
+</div>
+<div class="strip"><span>Week 16 · December 29, 2026</span><span class="mono">16 games · 2026 season</span></div>
+<div class="pad">
+
+<h2 id="recaps">Game Recaps</h2>
+
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="win">Houston Texans (HOU)</span> @ <span class="">Philadelphia Eagles (PHI)</span></div>
+      <div class="venue mono">Lincoln Financial Field</div>
+    </div>
+    <div class="pts"><div class="win"><small class="mono">HOU</small>17</div><div class=""><small class="mono">PHI</small>13</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">HOU Quarterback</div>
+      <div class="name">C.J. Stroud</div><div class="line mono">16/28 · 114 YDS · 2 TD · 0 INT</div>
+      <div class="label mono">HOU Playmakers</div>
+      <div class="perf"><div>Marvin Harrison Jr. (WR)<span class="mono">66 rec yds, 1 TD</span></div><div>Woody Marks (RB)<span class="mono">68 rush yds</span></div><div>Foster Moreau (TE)<span class="mono">16 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>C.J. Stroud wasn&#39;t flashy with only 114 yards but threw two touchdowns to get the job done. Marvin Harrison Jr. and Woody Marks each did their part to keep the offense moving in the win.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">PHI Quarterback</div>
+      <div class="name">Tanner McKee</div><div class="line mono">14/26 · 119 YDS · 0 TD · 0 INT</div>
+      <div class="label mono">PHI Playmakers</div>
+      <div class="perf"><div>Tank Bigsby (RB)<span class="mono">69 rush yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Tanner McKee couldn&#39;t find the end zone through the air and the offense never really got going. Tank Bigsby rushed for 69 yards and scored the team&#39;s only touchdown but it wasn&#39;t enough.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="">Green Bay Packers (GB)</span> @ <span class="win">Chicago Bears (CHI)</span></div>
+      <div class="venue mono">Soldier Field</div>
+    </div>
+    <div class="pts"><div class=""><small class="mono">GB</small>19</div><div class="win"><small class="mono">CHI</small>21</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">GB Quarterback</div>
+      <div class="name">Jordan Love</div><div class="line mono">21/37 · 270 YDS · 2 TD · 2 INT</div>
+      <div class="label mono">GB Playmakers</div>
+      <div class="perf"><div>Savion Williams (WR)<span class="mono">105 rec yds, 1 TD</span></div><div>Matthew Golden (WR)<span class="mono">65 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Jordan Love threw for 270 yards and two touchdowns but also threw two picks that hurt Green Bay. Savion Williams had a big 105-yard receiving game and Matthew Golden added a score but the Packers still lost.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">CHI Quarterback</div>
+      <div class="name">Caleb Williams</div><div class="line mono">17/28 · 120 YDS · 1 TD · 0 INT</div>
+      <div class="label mono">CHI Playmakers</div>
+      <div class="perf"><div>D&#39;Andre Swift (RB)<span class="mono">63 rush yds, 2 TD</span></div><div>Rome Odunze (WR)<span class="mono">16 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Caleb Williams was efficient and didn&#39;t turn it over, and D&#39;Andre Swift did the heavy lifting with two rushing touchdowns. The Bears held on for a two-point win over their division rival.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="win">Buffalo Bills (BUF)</span> @ <span class="">Denver Broncos (DEN)</span></div>
+      <div class="venue mono">Empower Field at Mile High</div>
+    </div>
+    <div class="pts"><div class="win"><small class="mono">BUF</small>24</div><div class=""><small class="mono">DEN</small>20</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">BUF Quarterback</div>
+      <div class="name">Josh Allen</div><div class="line mono">26/39 · 291 YDS · 3 TD · 0 INT</div>
+      <div class="label mono">BUF Playmakers</div>
+      <div class="perf"><div>Khalil Shakir (WR)<span class="mono">103 rec yds, 1 TD</span></div><div>DJ Moore (WR)<span class="mono">70 rec yds, 1 TD</span></div><div>Dalton Kincaid (TE)<span class="mono">51 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Josh Allen was locked in, throwing for 291 yards and three touchdowns without an interception. Khalil Shakir, DJ Moore, and Dalton Kincaid each caught a touchdown as the Bills pulled away.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">DEN Quarterback</div>
+      <div class="name">Bo Nix</div><div class="line mono">28/46 · 311 YDS · 1 TD · 0 INT</div>
+      <div class="label mono">DEN Playmakers</div>
+      <div class="perf"><div>Pat Bryant (WR)<span class="mono">131 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Bo Nix threw for over 300 yards and Pat Bryant went off for 131 receiving yards and a score. It just wasn&#39;t quite enough to beat Buffalo.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="">Los Angeles Rams (LA)</span> @ <span class="win">Seattle Seahawks (SEA)</span></div>
+      <div class="venue mono">Lumen Field</div>
+    </div>
+    <div class="pts"><div class=""><small class="mono">LA</small>13</div><div class="win"><small class="mono">SEA</small>20</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">LA Quarterback</div>
+      <div class="name">Matthew Stafford</div><div class="line mono">24/41 · 191 YDS · 0 TD · 2 INT</div>
+      <div class="label mono">LA Playmakers</div>
+      <div class="perf"><div>Blake Corum (RB)<span class="mono">56 rush yds, 1 TD</span></div><div>Konata Mumpfield (WR)<span class="mono">73 rec yds</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Matthew Stafford threw two interceptions and couldn&#39;t get the Rams into the end zone through the air. Blake Corum scored on the ground but Los Angeles fell short on the road.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">SEA Quarterback</div>
+      <div class="name">Sam Darnold</div><div class="line mono">19/23 · 173 YDS · 1 TD · 0 INT</div>
+      <div class="label mono">SEA Playmakers</div>
+      <div class="perf"><div>Jaxon Smith-Njigba (WR)<span class="mono">121 rec yds, 1 TD</span></div><div>Emanuel Wilson (RB)<span class="mono">113 rush yds</span></div><div>AJ Barner (TE)<span class="mono">1 rush yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Sam Darnold was sharp, completing 19 of 23 passes, and Jaxon Smith-Njigba hauled in 121 yards and a touchdown. Emanuel Wilson added 113 rushing yards as Seattle controlled the game.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="win">Cincinnati Bengals (CIN)</span> @ <span class="">Indianapolis Colts (IND)</span></div>
+      <div class="venue mono">Lucas Oil Stadium</div>
+    </div>
+    <div class="pts"><div class="win"><small class="mono">CIN</small>41</div><div class=""><small class="mono">IND</small>23</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">CIN Quarterback</div>
+      <div class="name">Joe Burrow</div><div class="line mono">17/23 · 117 YDS · 4 TD · 0 INT</div>
+      <div class="label mono">CIN Playmakers</div>
+      <div class="perf"><div>Samaje Perine (RB)<span class="mono">137 rush yds, 1 TD · 29 rec yds, 1 TD</span></div><div>Ja&#39;Marr Chase (WR)<span class="mono">30 rec yds, 1 TD</span></div><div>Mike Gesicki (TE)<span class="mono">11 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Joe Burrow was near perfect, throwing four touchdowns on only 23 attempts. Samaje Perine went off with rushing and receiving touchdowns as the Bengals rolled to a big win.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">IND Quarterback</div>
+      <div class="name">Anthony Richardson</div><div class="line mono">18/33 · 203 YDS · 1 TD · 4 INT</div>
+      <div class="label mono">IND Playmakers</div>
+      <div class="perf"><div>Anthony Richardson (QB)<span class="mono">83 rush yds, 1 TD</span></div><div>Tyler Warren (TE)<span class="mono">83 rec yds, 1 TD</span></div><div>Jonathan Taylor (RB)<span class="mono">62 rush yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Anthony Richardson threw four interceptions and couldn&#39;t overcome the turnovers despite running for a touchdown himself. Tyler Warren and Jonathan Taylor both scored but the hole was too deep.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="win">Washington Commanders (WAS)</span> @ <span class="">Minnesota Vikings (MIN)</span></div>
+      <div class="venue mono">U.S. Bank Stadium</div>
+    </div>
+    <div class="pts"><div class="win"><small class="mono">WAS</small>17</div><div class=""><small class="mono">MIN</small>10</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">WAS Quarterback</div>
+      <div class="name">Jayden Daniels</div><div class="line mono">13/19 · 218 YDS · 1 TD · 0 INT</div>
+      <div class="label mono">WAS Playmakers</div>
+      <div class="perf"><div>Jacory Croskey-Merritt (RB)<span class="mono">128 rush yds, 1 TD</span></div><div>Antonio Williams (WR)<span class="mono">103 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Jayden Daniels was efficient with 218 yards and a touchdown, and the run game was dominant. Jacory Croskey-Merritt rushed for 128 yards and a score while Antonio Williams added 103 receiving yards and a touchdown.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">MIN Quarterback</div>
+      <div class="name">Kirk Cousins</div><div class="line mono">27/36 · 231 YDS · 0 TD · 1 INT</div>
+      <div class="label mono">MIN Playmakers</div>
+      <div class="perf"><div>Aaron Jones (RB)<span class="mono">71 rush yds</span></div><div>Kirk Cousins (QB)<span class="mono">1 rush yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Kirk Cousins threw for 231 yards but tossed an interception and couldn&#39;t find the end zone through the air. The Vikings managed only 10 points and fell at home.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="win">Tampa Bay Buccaneers (TB)</span> @ <span class="">Atlanta Falcons (ATL)</span></div>
+      <div class="venue mono">Mercedes-Benz Stadium</div>
+    </div>
+    <div class="pts"><div class="win"><small class="mono">TB</small>26</div><div class=""><small class="mono">ATL</small>9</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">TB Quarterback</div>
+      <div class="name">Baker Mayfield</div><div class="line mono">23/30 · 212 YDS · 1 TD · 0 INT</div>
+      <div class="label mono">TB Playmakers</div>
+      <div class="perf"><div>Sean Tucker (RB)<span class="mono">125 rush yds, 1 TD</span></div><div>Emeka Egbuka (WR)<span class="mono">89 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Baker Mayfield was clean and efficient, and Sean Tucker ran wild with 125 yards and a touchdown. The Buccaneers dominated from start to finish.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">ATL Quarterback</div>
+      <div class="name">Daniel Jones</div><div class="line mono">20/31 · 196 YDS · 0 TD · 1 INT</div>
+      <div class="label mono">ATL Playmakers</div>
+      <div class="perf"><div>Jahan Dotson (WR)<span class="mono">77 rec yds</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Daniel Jones threw a pick and couldn&#39;t get the Falcons into the end zone, managing only 9 points. Jahan Dotson had 77 receiving yards but had no one to help him.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="">Cleveland Browns (CLE)</span> @ <span class="win">Baltimore Ravens (BAL)</span></div>
+      <div class="venue mono">M&amp;T Bank Stadium · Overtime</div>
+    </div>
+    <div class="pts"><div class=""><small class="mono">CLE</small>20</div><div class="win"><small class="mono">BAL</small>23</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">CLE Quarterback</div>
+      <div class="name">Shedeur Sanders</div><div class="line mono">23/37 · 232 YDS · 1 TD · 0 INT</div>
+      <div class="label mono">CLE Playmakers</div>
+      <div class="perf"><div>Denzel Boston (WR)<span class="mono">79 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Shedeur Sanders threw for 232 yards and a touchdown with no interceptions in a competitive showing. Denzel Boston caught the touchdown but the Browns came up just short.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">BAL Quarterback</div>
+      <div class="name">Jacoby Brissett</div><div class="line mono">22/33 · 217 YDS · 1 TD · 1 INT</div>
+      <div class="label mono">BAL Playmakers</div>
+      <div class="perf"><div>Justice Hill (RB)<span class="mono">102 rush yds, 1 TD</span></div><div>Ja&#39;Kobi Lane (WR)<span class="mono">78 rec yds</span></div><div>Elijah Sarratt (WR)<span class="mono">16 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Jacoby Brissett managed the game well enough and Justice Hill ran for 102 yards and a score to lead the way. The Ravens held on for a close three-point win.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="win">Los Angeles Chargers (LAC)</span> @ <span class="">Miami Dolphins (MIA)</span></div>
+      <div class="venue mono">Hard Rock Stadium</div>
+    </div>
+    <div class="pts"><div class="win"><small class="mono">LAC</small>22</div><div class=""><small class="mono">MIA</small>20</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">LAC Quarterback</div>
+      <div class="name">Justin Herbert</div><div class="line mono">21/31 · 213 YDS · 1 TD · 0 INT</div>
+      <div class="label mono">LAC Playmakers</div>
+      <div class="perf"><div>Omarion Hampton (RB)<span class="mono">73 rush yds</span></div><div>Quentin Johnston (WR)<span class="mono">34 rec yds, 1 TD</span></div><div>Justin Herbert (QB)<span class="mono">14 rush yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Justin Herbert threw a touchdown and also scored on the ground to help the Chargers edge Miami. Quentin Johnston caught a scoring pass and Omarion Hampton kept the run game steady.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">MIA Quarterback</div>
+      <div class="name">Malik Willis</div><div class="line mono">17/30 · 233 YDS · 0 TD · 2 INT</div>
+      <div class="label mono">MIA Playmakers</div>
+      <div class="perf"><div>Caleb Douglas (WR)<span class="mono">180 rec yds</span></div><div>Ollie Gordon II (RB)<span class="mono">62 rush yds, 1 TD</span></div><div>Kaytron Allen (RB)<span class="mono">25 rush yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Malik Willis threw two interceptions and couldn&#39;t find the end zone through the air. Caleb Douglas had a monster 180-yard receiving game but the Dolphins still lost by two.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="">Arizona Cardinals (ARI)</span> @ <span class="win">New Orleans Saints (NO)</span></div>
+      <div class="venue mono">Caesars Superdome</div>
+    </div>
+    <div class="pts"><div class=""><small class="mono">ARI</small>16</div><div class="win"><small class="mono">NO</small>41</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">ARI Quarterback</div>
+      <div class="name">Carson Beck</div><div class="line mono">15/32 · 146 YDS · 0 TD · 3 INT</div>
+      <div class="label mono">ARI Playmakers</div>
+      <div class="perf"><div>Tyler Allgeier (RB)<span class="mono">71 rush yds, 1 TD</span></div><div>Jeremiyah Love (RB)<span class="mono">66 rush yds</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Carson Beck threw three interceptions and the Cardinals offense never got on track. The run game got some yards but Arizona was blown out at home.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">NO Quarterback</div>
+      <div class="name">Spencer Rattler</div><div class="line mono">18/27 · 293 YDS · 3 TD · 0 INT</div>
+      <div class="label mono">NO Playmakers</div>
+      <div class="perf"><div>Audric Estime (RB)<span class="mono">79 rush yds, 2 TD</span></div><div>Chris Olave (WR)<span class="mono">79 rec yds, 1 TD</span></div><div>Jordyn Tyson (WR)<span class="mono">86 rec yds</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Spencer Rattler threw for 293 yards and three touchdowns in a dominant performance. Audric Estime ran for two scores and the Saints offense was clicking on all cylinders.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="">New England Patriots (NE)</span> @ <span class="win">New York Jets (NYJ)</span></div>
+      <div class="venue mono">MetLife Stadium</div>
+    </div>
+    <div class="pts"><div class=""><small class="mono">NE</small>0</div><div class="win"><small class="mono">NYJ</small>34</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">NE Quarterback</div>
+      <div class="name">Tommy DeVito</div><div class="line mono">9/13 · 49 YDS · 0 TD · 0 INT</div>
+      <div class="label mono">NE Playmakers</div>
+      <div class="note ph">Nothing noteworthy</div>
+      <div class="take"><div class="label mono">Insight</div>Tommy DeVito barely got the ball moving with only 49 passing yards and the Patriots were shut out. New England couldn&#39;t do anything offensively in a rough loss.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">NYJ Quarterback</div>
+      <div class="name">Cade Klubnik</div><div class="line mono">18/27 · 260 YDS · 2 TD · 0 INT</div>
+      <div class="label mono">NYJ Playmakers</div>
+      <div class="perf"><div>Braelon Allen (RB)<span class="mono">105 rush yds, 1 TD</span></div><div>Garrett Wilson (WR)<span class="mono">126 rec yds, 1 TD</span></div><div>Omar Cooper Jr. (WR)<span class="mono">62 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Cade Klubnik threw for 260 yards and two touchdowns as the Jets rolled to a shutout win. Garrett Wilson had 126 receiving yards and a score and Braelon Allen added a rushing touchdown.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="win">Carolina Panthers (CAR)</span> @ <span class="">Pittsburgh Steelers (PIT)</span></div>
+      <div class="venue mono">Acrisure Stadium</div>
+    </div>
+    <div class="pts"><div class="win"><small class="mono">CAR</small>16</div><div class=""><small class="mono">PIT</small>6</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">CAR Quarterback</div>
+      <div class="name">Bryce Young</div><div class="line mono">18/34 · 172 YDS · 1 TD · 0 INT</div>
+      <div class="label mono">CAR Playmakers</div>
+      <div class="perf"><div>Chuba Hubbard (RB)<span class="mono">124 rush yds, 1 TD</span></div><div>Tetairoa McMillan (WR)<span class="mono">117 rec yds</span></div><div>Jalen Coker (WR)<span class="mono">38 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Chuba Hubbard ran for 124 yards and a touchdown and Tetairoa McMillan had 117 receiving yards as Carolina controlled the game. Bryce Young added a touchdown pass to Jalen Coker to seal the win.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">PIT Quarterback</div>
+      <div class="name">Will Howard</div><div class="line mono">10/26 · 116 YDS · 0 TD · 4 INT</div>
+      <div class="label mono">PIT Playmakers</div>
+      <div class="perf"><div>Drew Allar (QB)<span class="mono">3 rush yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Will Howard threw four interceptions and the Steelers offense was stuck all game. Pittsburgh could only manage 6 points and Drew Allar&#39;s short rushing touchdown was the lone score.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="">Tennessee Titans (TEN)</span> @ <span class="win">Las Vegas Raiders (LV)</span></div>
+      <div class="venue mono">Allegiant Stadium</div>
+    </div>
+    <div class="pts"><div class=""><small class="mono">TEN</small>10</div><div class="win"><small class="mono">LV</small>16</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">TEN Quarterback</div>
+      <div class="name">Cam Ward</div><div class="line mono">20/35 · 225 YDS · 0 TD · 1 INT</div>
+      <div class="label mono">TEN Playmakers</div>
+      <div class="perf"><div>Tony Pollard (RB)<span class="mono">51 rush yds, 1 TD</span></div><div>Calvin Ridley (WR)<span class="mono">101 rec yds</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Cam Ward threw for 225 yards but couldn&#39;t find the end zone and tossed a pick. Calvin Ridley had 101 receiving yards and Tony Pollard scored on the ground but the Titans fell short.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">LV Quarterback</div>
+      <div class="name">Fernando Mendoza</div><div class="line mono">29/35 · 241 YDS · 0 TD · 0 INT</div>
+      <div class="label mono">LV Playmakers</div>
+      <div class="perf"><div>Ashton Jeanty (RB)<span class="mono">101 rush yds, 1 TD</span></div><div>Brock Bowers (TE)<span class="mono">99 rec yds</span></div><div>Ian Thomas (TE)<span class="mono">65 rec yds</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Fernando Mendoza was dialed in, completing 29 of 35 passes without a turnover. Ashton Jeanty rushed for 101 yards and a score and Brock Bowers was just short of 100 receiving yards in the win.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="">San Francisco 49ers (SF)</span> @ <span class="win">Kansas City Chiefs (KC)</span></div>
+      <div class="venue mono">GEHA Field at Arrowhead Stadium</div>
+    </div>
+    <div class="pts"><div class=""><small class="mono">SF</small>9</div><div class="win"><small class="mono">KC</small>20</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">SF Quarterback</div>
+      <div class="name">Brock Purdy</div><div class="line mono">20/33 · 206 YDS · 0 TD · 2 INT</div>
+      <div class="label mono">SF Playmakers</div>
+      <div class="perf"><div>Keenan Allen (WR)<span class="mono">79 rec yds</span></div><div>Demarcus Robinson (WR)<span class="mono">74 rec yds</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Brock Purdy threw two interceptions and the 49ers couldn&#39;t score a touchdown all game. Keenan Allen and Demarcus Robinson moved the ball but San Francisco came away empty too many times.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">KC Quarterback</div>
+      <div class="name">Patrick Mahomes</div><div class="line mono">23/35 · 196 YDS · 2 TD · 1 INT</div>
+      <div class="label mono">KC Playmakers</div>
+      <div class="perf"><div>Kenneth Walker III (RB)<span class="mono">65 rush yds · 16 rec yds, 1 TD</span></div><div>Rashee Rice (WR)<span class="mono">56 rec yds, 1 TD</span></div><div>Travis Kelce (TE)<span class="mono">60 rec yds</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Patrick Mahomes threw two touchdown passes and the Chiefs defense made them hold up. Kenneth Walker III and Rashee Rice each scored to help Kansas City pull away.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="win">Jacksonville Jaguars (JAX)</span> @ <span class="">Dallas Cowboys (DAL)</span></div>
+      <div class="venue mono">AT&amp;T Stadium</div>
+    </div>
+    <div class="pts"><div class="win"><small class="mono">JAX</small>30</div><div class=""><small class="mono">DAL</small>24</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">JAX Quarterback</div>
+      <div class="name">Trevor Lawrence</div><div class="line mono">12/24 · 141 YDS · 2 TD · 1 INT</div>
+      <div class="label mono">JAX Playmakers</div>
+      <div class="perf"><div>Jakobi Meyers (WR)<span class="mono">41 rec yds, 1 TD</span></div><div>Bhayshul Tuten (RB)<span class="mono">55 rush yds, 1 TD</span></div><div>J.K. Dobbins (RB)<span class="mono">79 rush yds</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Trevor Lawrence threw two touchdowns and Jacksonville got solid ground production from Bhayshul Tuten and J.K. Dobbins. The Jaguars held off a late Dallas push to win by six.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">DAL Quarterback</div>
+      <div class="name">Dak Prescott</div><div class="line mono">26/41 · 287 YDS · 3 TD · 2 INT</div>
+      <div class="label mono">DAL Playmakers</div>
+      <div class="perf"><div>George Pickens (WR)<span class="mono">93 rec yds, 2 TD</span></div><div>Brevyn Spann-Ford (TE)<span class="mono">93 rec yds, 1 TD</span></div><div>CeeDee Lamb (WR)<span class="mono">72 rec yds</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Dak Prescott threw for 287 yards and three touchdowns but also threw two costly interceptions. George Pickens caught two scores and Brevyn Spann-Ford added another but it wasn&#39;t enough to close the gap.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="">New York Giants (NYG)</span> @ <span class="win">Detroit Lions (DET)</span></div>
+      <div class="venue mono">Ford Field</div>
+    </div>
+    <div class="pts"><div class=""><small class="mono">NYG</small>10</div><div class="win"><small class="mono">DET</small>17</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+      <div class="label mono">NYG Quarterback</div>
+      <div class="name">J.J. McCarthy</div><div class="line mono">16/29 · 182 YDS · 1 TD · 0 INT</div>
+      <div class="label mono">NYG Playmakers</div>
+      <div class="perf"><div>Isaiah Likely (TE)<span class="mono">96 rec yds, 1 TD</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>J.J. McCarthy threw for 182 yards and a touchdown and Isaiah Likely had a 96-yard receiving game with a score. The Giants kept it close but couldn&#39;t pull off the upset.</div>
+    </div>
+  
+    <div class="side">
+      <div class="label mono">DET Quarterback</div>
+      <div class="name">Jared Goff</div><div class="line mono">24/32 · 275 YDS · 1 TD · 0 INT</div>
+      <div class="label mono">DET Playmakers</div>
+      <div class="perf"><div>Jahmyr Gibbs (RB)<span class="mono">94 rush yds, 1 TD · 10 rec yds, 1 TD</span></div><div>Amon-Ra St. Brown (WR)<span class="mono">104 rec yds</span></div><div>Jameson Williams (WR)<span class="mono">94 rec yds</span></div></div>
+      
+      <div class="take"><div class="label mono">Insight</div>Jared Goff was efficient with 275 yards and a touchdown and Jahmyr Gibbs scored twice, once rushing and once receiving. Amon-Ra St. Brown and Jameson Williams each topped 90 receiving yards in the win.</div>
+    </div>
+  
+  </div>
+</div>
+
+
+<h2 id="rankings">Rolling Performance Tables</h2>
+<div class="note">
+  Yards and points are per game. TD, INT, PD, FF and FR are totals for the window. Last 3 and Last 5 mean games played, so byes don't count.<br>
+  Teams are sorted by record in the window, then by season record.<br>
+  <strong>Tag:</strong> compares a team's expected points added (EPA) per play over its last 3 games with its own season average. <span class="tag Hot">Hot</span> means clearly better and <span class="tag Cold">Cold</span> clearly worse, after checking how tough the opponents were. A 3-0 team is never Cold and a 0-3 team is never Hot. Offense and defense are tagged separately.
+</div>
+
+<h3>Offense · sorted by record</h3>
+<div class="tabs">
+  <input type="radio" name="off" id="off-l3" class="i-l3" checked><label for="off-l3">Last 3</label><input type="radio" name="off" id="off-l5" class="i-l5" ><label for="off-l5">Last 5</label><input type="radio" name="off" id="off-season" class="i-season" ><label for="off-season">Season</label>
+  
+  <div class="panel p-l3">
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>Rec yds</th><th>Rush yds</th><th>Rec TD</th><th>Rush TD</th><th class="l">Tag</th></tr>
+      <tr class="Hot"><td class="l"><strong>BUF</strong></td><td>3-0</td><td>281.0</td><td>130.0</td><td>11</td><td>2</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DET</strong></td><td>3-0</td><td>246.0</td><td>116.3</td><td>3</td><td>5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>JAX</strong></td><td>3-0</td><td>132.0</td><td>155.3</td><td>3</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>SEA</strong></td><td>3-0</td><td>209.3</td><td>134.7</td><td>8</td><td>1</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>CAR</strong></td><td>3-0</td><td>280.3</td><td>177.0</td><td>9</td><td>6</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>SF</strong></td><td>2-1</td><td>250.0</td><td>103.7</td><td>5</td><td>2</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CHI</strong></td><td>2-1</td><td>244.3</td><td>118.3</td><td>4</td><td>6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DEN</strong></td><td>2-1</td><td>317.0</td><td>66.0</td><td>5</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CIN</strong></td><td>2-1</td><td>203.3</td><td>141.7</td><td>6</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WAS</strong></td><td>2-1</td><td>170.7</td><td>158.7</td><td>4</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYJ</strong></td><td>2-1</td><td>256.3</td><td>145.7</td><td>7</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TB</strong></td><td>2-1</td><td>228.3</td><td>123.0</td><td>5</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>NO</strong></td><td>2-1</td><td>287.0</td><td>107.3</td><td>6</td><td>8</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>LAC</strong></td><td>2-1</td><td>258.7</td><td>87.0</td><td>6</td><td>3</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BAL</strong></td><td>1-1-1</td><td>233.7</td><td>106.7</td><td>4</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>KC</strong></td><td>1-2</td><td>182.7</td><td>116.7</td><td>4</td><td>2</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MIN</strong></td><td>1-2</td><td>253.0</td><td>90.3</td><td>3</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYG</strong></td><td>1-2</td><td>169.0</td><td>110.0</td><td>3</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CLE</strong></td><td>1-2</td><td>225.0</td><td>118.0</td><td>2</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>GB</strong></td><td>1-2</td><td>262.3</td><td>111.3</td><td>7</td><td>4</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LA</strong></td><td>1-2</td><td>202.3</td><td>128.0</td><td>2</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NE</strong></td><td>1-2</td><td>155.7</td><td>80.7</td><td>2</td><td>0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>HOU</strong></td><td>1-2</td><td>204.3</td><td>83.7</td><td>4</td><td>0</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LV</strong></td><td>1-2</td><td>257.7</td><td>152.3</td><td>3</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ARI</strong></td><td>1-2</td><td>250.7</td><td>138.7</td><td>5</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ATL</strong></td><td>1-2</td><td>251.7</td><td>55.7</td><td>5</td><td>0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>IND</strong></td><td>1-2</td><td>190.0</td><td>161.3</td><td>4</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TEN</strong></td><td>1-2</td><td>243.3</td><td>104.3</td><td>4</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>PIT</strong></td><td>0-2-1</td><td>206.0</td><td>61.3</td><td>0</td><td>2</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>0-3</td><td>227.0</td><td>89.7</td><td>4</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>PHI</strong></td><td>0-3</td><td>163.0</td><td>108.0</td><td>1</td><td>2</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MIA</strong></td><td>0-3</td><td>219.3</td><td>106.3</td><td>2</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      
+    </table>
+  </div>
+  
+  <div class="panel p-l5">
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>Rec yds</th><th>Rush yds</th><th>Rec TD</th><th>Rush TD</th><th class="l">Tag</th></tr>
+      <tr class="Hot"><td class="l"><strong>BUF</strong></td><td>4-1</td><td>228.2</td><td>138.4</td><td>13</td><td>4</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>SF</strong></td><td>4-1</td><td>256.6</td><td>110.2</td><td>11</td><td>2</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CHI</strong></td><td>4-1</td><td>262.4</td><td>117.8</td><td>9</td><td>9</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DET</strong></td><td>4-1</td><td>261.8</td><td>137.0</td><td>5</td><td>9</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>JAX</strong></td><td>4-1</td><td>160.6</td><td>134.4</td><td>3</td><td>9</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>SEA</strong></td><td>4-1</td><td>195.2</td><td>144.6</td><td>10</td><td>5</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>CAR</strong></td><td>4-1</td><td>280.0</td><td>156.2</td><td>13</td><td>9</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYJ</strong></td><td>4-1</td><td>237.6</td><td>135.4</td><td>11</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DEN</strong></td><td>3-2</td><td>278.4</td><td>80.8</td><td>8</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CIN</strong></td><td>3-2</td><td>216.0</td><td>122.4</td><td>7</td><td>5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MIN</strong></td><td>3-2</td><td>265.4</td><td>103.0</td><td>6</td><td>5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NE</strong></td><td>3-2</td><td>184.0</td><td>106.6</td><td>6</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WAS</strong></td><td>3-2</td><td>182.4</td><td>133.8</td><td>4</td><td>6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TB</strong></td><td>3-2</td><td>248.4</td><td>125.8</td><td>7</td><td>6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>PIT</strong></td><td>2-2-1</td><td>209.2</td><td>73.0</td><td>2</td><td>2</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>KC</strong></td><td>2-3</td><td>207.4</td><td>101.6</td><td>4</td><td>4</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYG</strong></td><td>2-3</td><td>202.6</td><td>105.4</td><td>6</td><td>5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CLE</strong></td><td>2-3</td><td>230.8</td><td>120.2</td><td>5</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>GB</strong></td><td>2-3</td><td>265.8</td><td>95.8</td><td>11</td><td>4</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LA</strong></td><td>2-3</td><td>174.6</td><td>152.2</td><td>3</td><td>5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>HOU</strong></td><td>2-3</td><td>239.4</td><td>76.8</td><td>7</td><td>0</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LV</strong></td><td>2-3</td><td>242.8</td><td>134.6</td><td>7</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>NO</strong></td><td>2-3</td><td>242.6</td><td>131.0</td><td>9</td><td>8</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>LAC</strong></td><td>2-3</td><td>229.0</td><td>93.6</td><td>6</td><td>4</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TEN</strong></td><td>2-3</td><td>253.6</td><td>110.4</td><td>7</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BAL</strong></td><td>1-3-1</td><td>245.6</td><td>121.0</td><td>6</td><td>6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>1-4</td><td>259.4</td><td>115.0</td><td>10</td><td>9</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ARI</strong></td><td>1-4</td><td>214.2</td><td>128.4</td><td>8</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ATL</strong></td><td>1-4</td><td>236.6</td><td>78.6</td><td>6</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>IND</strong></td><td>1-4</td><td>182.4</td><td>142.0</td><td>4</td><td>7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>PHI</strong></td><td>1-4</td><td>195.0</td><td>103.8</td><td>6</td><td>5</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MIA</strong></td><td>0-5</td><td>207.6</td><td>89.6</td><td>4</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      
+    </table>
+  </div>
+  
+  <div class="panel p-season">
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>Rec yds</th><th>Rush yds</th><th>Rec TD</th><th>Rush TD</th><th class="l">Tag</th></tr>
+      <tr class="Hot"><td class="l"><strong>BUF</strong></td><td>13-2</td><td>246.5</td><td>144.1</td><td>27</td><td>25</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>SF</strong></td><td>13-2</td><td>260.8</td><td>129.1</td><td>34</td><td>18</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CHI</strong></td><td>12-3</td><td>253.5</td><td>134.2</td><td>21</td><td>26</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DET</strong></td><td>12-3</td><td>269.5</td><td>133.8</td><td>25</td><td>23</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DEN</strong></td><td>11-4</td><td>223.1</td><td>90.7</td><td>20</td><td>16</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>JAX</strong></td><td>11-4</td><td>226.4</td><td>120.6</td><td>25</td><td>18</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CIN</strong></td><td>10-5</td><td>278.3</td><td>93.7</td><td>36</td><td>11</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>KC</strong></td><td>10-5</td><td>249.7</td><td>123.3</td><td>26</td><td>15</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MIN</strong></td><td>10-5</td><td>215.7</td><td>104.1</td><td>16</td><td>10</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>SEA</strong></td><td>10-5</td><td>220.3</td><td>124.7</td><td>27</td><td>13</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>CAR</strong></td><td>9-6</td><td>273.2</td><td>122.3</td><td>31</td><td>20</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYG</strong></td><td>8-6-1</td><td>225.3</td><td>107.8</td><td>20</td><td>14</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>PIT</strong></td><td>8-6-1</td><td>219.3</td><td>98.9</td><td>18</td><td>6</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CLE</strong></td><td>8-7</td><td>238.1</td><td>105.1</td><td>14</td><td>13</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>GB</strong></td><td>8-7</td><td>278.0</td><td>76.6</td><td>31</td><td>10</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LA</strong></td><td>8-7</td><td>233.9</td><td>139.4</td><td>22</td><td>17</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NE</strong></td><td>8-7</td><td>226.5</td><td>111.5</td><td>25</td><td>10</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WAS</strong></td><td>7-7-1</td><td>215.1</td><td>124.7</td><td>19</td><td>12</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>HOU</strong></td><td>6-9</td><td>257.3</td><td>89.1</td><td>29</td><td>6</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LV</strong></td><td>6-9</td><td>250.5</td><td>92.0</td><td>27</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYJ</strong></td><td>6-9</td><td>236.7</td><td>115.5</td><td>23</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TB</strong></td><td>6-9</td><td>190.1</td><td>148.3</td><td>15</td><td>18</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BAL</strong></td><td>5-9-1</td><td>227.3</td><td>124.1</td><td>16</td><td>19</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>5-10</td><td>268.1</td><td>106.9</td><td>31</td><td>20</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>NO</strong></td><td>5-10</td><td>240.5</td><td>105.7</td><td>25</td><td>16</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ARI</strong></td><td>4-11</td><td>217.3</td><td>106.7</td><td>21</td><td>6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ATL</strong></td><td>4-11</td><td>215.7</td><td>115.2</td><td>17</td><td>12</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>IND</strong></td><td>4-11</td><td>183.3</td><td>127.9</td><td>11</td><td>19</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>PHI</strong></td><td>4-11</td><td>190.4</td><td>93.8</td><td>16</td><td>14</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>LAC</strong></td><td>3-12</td><td>201.3</td><td>113.5</td><td>15</td><td>11</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TEN</strong></td><td>3-12</td><td>215.3</td><td>105.3</td><td>17</td><td>13</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MIA</strong></td><td>1-14</td><td>188.3</td><td>104.3</td><td>11</td><td>11</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      
+    </table>
+  </div>
+  
+</div>
+
+<h3>Defense · sorted by record</h3>
+<div class="tabs">
+  <input type="radio" name="def" id="def-l3" class="i-l3" checked><label for="def-l3">Last 3</label><input type="radio" name="def" id="def-l5" class="i-l5" ><label for="def-l5">Last 5</label><input type="radio" name="def" id="def-season" class="i-season" ><label for="def-season">Season</label>
+  
+  <div class="panel p-l3">
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>Pts allowed</th><th>INT</th><th>PD</th><th>FF</th><th>FR</th><th class="l">Tag</th></tr>
+      <tr class="Neutral"><td class="l"><strong>BUF</strong></td><td>3-0</td><td>28.3</td><td>0</td><td>16</td><td>1</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DET</strong></td><td>3-0</td><td>19.3</td><td>2</td><td>18</td><td>2</td><td>0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>JAX</strong></td><td>3-0</td><td>14.3</td><td>5</td><td>19</td><td>3</td><td>1</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SEA</strong></td><td>3-0</td><td>13.3</td><td>5</td><td>16</td><td>2</td><td>0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>CAR</strong></td><td>3-0</td><td>20.3</td><td>8</td><td>23</td><td>1</td><td>0</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SF</strong></td><td>2-1</td><td>17.7</td><td>3</td><td>18</td><td>2</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CHI</strong></td><td>2-1</td><td>25.3</td><td>3</td><td>19</td><td>1</td><td>0</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DEN</strong></td><td>2-1</td><td>25.3</td><td>1</td><td>15</td><td>3</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CIN</strong></td><td>2-1</td><td>29.3</td><td>6</td><td>16</td><td>3</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WAS</strong></td><td>2-1</td><td>17.0</td><td>3</td><td>18</td><td>3</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>NYJ</strong></td><td>2-1</td><td>12.7</td><td>3</td><td>12</td><td>1</td><td>2</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TB</strong></td><td>2-1</td><td>24.3</td><td>3</td><td>14</td><td>2</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NO</strong></td><td>2-1</td><td>29.3</td><td>5</td><td>21</td><td>3</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LAC</strong></td><td>2-1</td><td>23.0</td><td>3</td><td>19</td><td>4</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BAL</strong></td><td>1-1-1</td><td>22.0</td><td>0</td><td>10</td><td>5</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>KC</strong></td><td>1-2</td><td>20.7</td><td>2</td><td>17</td><td>1</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MIN</strong></td><td>1-2</td><td>17.7</td><td>2</td><td>19</td><td>0</td><td>0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYG</strong></td><td>1-2</td><td>22.7</td><td>2</td><td>10</td><td>4</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CLE</strong></td><td>1-2</td><td>19.0</td><td>1</td><td>13</td><td>2</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>GB</strong></td><td>1-2</td><td>22.7</td><td>1</td><td>3</td><td>2</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LA</strong></td><td>1-2</td><td>23.3</td><td>0</td><td>10</td><td>3</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NE</strong></td><td>1-2</td><td>21.3</td><td>2</td><td>10</td><td>1</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>HOU</strong></td><td>1-2</td><td>17.0</td><td>1</td><td>14</td><td>2</td><td>1</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LV</strong></td><td>1-2</td><td>27.3</td><td>4</td><td>10</td><td>2</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ARI</strong></td><td>1-2</td><td>38.0</td><td>3</td><td>11</td><td>3</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ATL</strong></td><td>1-2</td><td>24.7</td><td>2</td><td>5</td><td>2</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>IND</strong></td><td>1-2</td><td>20.3</td><td>1</td><td>7</td><td>1</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TEN</strong></td><td>1-2</td><td>20.3</td><td>0</td><td>6</td><td>2</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PIT</strong></td><td>0-2-1</td><td>18.7</td><td>2</td><td>19</td><td>4</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>0-3</td><td>32.0</td><td>1</td><td>9</td><td>1</td><td>0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PHI</strong></td><td>0-3</td><td>23.0</td><td>0</td><td>9</td><td>5</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MIA</strong></td><td>0-3</td><td>26.3</td><td>1</td><td>10</td><td>1</td><td>0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      
+    </table>
+  </div>
+  
+  <div class="panel p-l5">
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>Pts allowed</th><th>INT</th><th>PD</th><th>FF</th><th>FR</th><th class="l">Tag</th></tr>
+      <tr class="Neutral"><td class="l"><strong>BUF</strong></td><td>4-1</td><td>24.2</td><td>0</td><td>22</td><td>1</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SF</strong></td><td>4-1</td><td>18.6</td><td>7</td><td>33</td><td>2</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CHI</strong></td><td>4-1</td><td>24.0</td><td>7</td><td>33</td><td>3</td><td>1</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DET</strong></td><td>4-1</td><td>21.8</td><td>4</td><td>28</td><td>5</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>JAX</strong></td><td>4-1</td><td>18.0</td><td>5</td><td>23</td><td>4</td><td>1</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SEA</strong></td><td>4-1</td><td>14.0</td><td>8</td><td>32</td><td>3</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>CAR</strong></td><td>4-1</td><td>22.2</td><td>11</td><td>33</td><td>3</td><td>0</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>NYJ</strong></td><td>4-1</td><td>14.8</td><td>5</td><td>20</td><td>3</td><td>2</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DEN</strong></td><td>3-2</td><td>22.6</td><td>1</td><td>19</td><td>4</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CIN</strong></td><td>3-2</td><td>24.8</td><td>7</td><td>28</td><td>3</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MIN</strong></td><td>3-2</td><td>16.8</td><td>5</td><td>28</td><td>1</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NE</strong></td><td>3-2</td><td>19.6</td><td>4</td><td>26</td><td>3</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WAS</strong></td><td>3-2</td><td>19.0</td><td>7</td><td>27</td><td>4</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TB</strong></td><td>3-2</td><td>24.6</td><td>5</td><td>23</td><td>3</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PIT</strong></td><td>2-2-1</td><td>14.2</td><td>5</td><td>31</td><td>4</td><td>5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>KC</strong></td><td>2-3</td><td>17.0</td><td>4</td><td>23</td><td>1</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYG</strong></td><td>2-3</td><td>26.2</td><td>3</td><td>20</td><td>5</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CLE</strong></td><td>2-3</td><td>16.6</td><td>2</td><td>23</td><td>3</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>GB</strong></td><td>2-3</td><td>22.8</td><td>3</td><td>10</td><td>4</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LA</strong></td><td>2-3</td><td>20.0</td><td>4</td><td>24</td><td>4</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>HOU</strong></td><td>2-3</td><td>17.4</td><td>2</td><td>19</td><td>3</td><td>1</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LV</strong></td><td>2-3</td><td>26.6</td><td>5</td><td>18</td><td>4</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NO</strong></td><td>2-3</td><td>28.0</td><td>6</td><td>27</td><td>3</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LAC</strong></td><td>2-3</td><td>24.8</td><td>5</td><td>24</td><td>7</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TEN</strong></td><td>2-3</td><td>23.6</td><td>0</td><td>11</td><td>3</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BAL</strong></td><td>1-3-1</td><td>25.4</td><td>1</td><td>21</td><td>6</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>1-4</td><td>33.0</td><td>2</td><td>16</td><td>5</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ARI</strong></td><td>1-4</td><td>35.0</td><td>4</td><td>17</td><td>3</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ATL</strong></td><td>1-4</td><td>24.4</td><td>3</td><td>14</td><td>2</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>IND</strong></td><td>1-4</td><td>24.2</td><td>3</td><td>16</td><td>2</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PHI</strong></td><td>1-4</td><td>29.2</td><td>2</td><td>16</td><td>8</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MIA</strong></td><td>0-5</td><td>28.6</td><td>1</td><td>11</td><td>2</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      
+    </table>
+  </div>
+  
+  <div class="panel p-season">
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>Pts allowed</th><th>INT</th><th>PD</th><th>FF</th><th>FR</th><th class="l">Tag</th></tr>
+      <tr class="Neutral"><td class="l"><strong>BUF</strong></td><td>13-2</td><td>21.9</td><td>8</td><td>91</td><td>8</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SF</strong></td><td>13-2</td><td>19.9</td><td>15</td><td>73</td><td>16</td><td>10</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CHI</strong></td><td>12-3</td><td>21.1</td><td>15</td><td>74</td><td>11</td><td>8</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DET</strong></td><td>12-3</td><td>21.9</td><td>11</td><td>75</td><td>11</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DEN</strong></td><td>11-4</td><td>21.5</td><td>10</td><td>79</td><td>13</td><td>7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>JAX</strong></td><td>11-4</td><td>17.1</td><td>17</td><td>73</td><td>10</td><td>6</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CIN</strong></td><td>10-5</td><td>22.6</td><td>12</td><td>71</td><td>15</td><td>10</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>KC</strong></td><td>10-5</td><td>16.5</td><td>11</td><td>82</td><td>9</td><td>9</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MIN</strong></td><td>10-5</td><td>16.3</td><td>15</td><td>76</td><td>8</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SEA</strong></td><td>10-5</td><td>16.3</td><td>16</td><td>70</td><td>9</td><td>6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>CAR</strong></td><td>9-6</td><td>25.3</td><td>18</td><td>87</td><td>11</td><td>9</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYG</strong></td><td>8-6-1</td><td>23.0</td><td>13</td><td>78</td><td>11</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PIT</strong></td><td>8-6-1</td><td>18.1</td><td>12</td><td>89</td><td>17</td><td>12</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CLE</strong></td><td>8-7</td><td>20.2</td><td>9</td><td>72</td><td>15</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>GB</strong></td><td>8-7</td><td>22.3</td><td>17</td><td>66</td><td>10</td><td>10</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LA</strong></td><td>8-7</td><td>19.1</td><td>13</td><td>78</td><td>16</td><td>5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NE</strong></td><td>8-7</td><td>22.7</td><td>11</td><td>62</td><td>9</td><td>7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WAS</strong></td><td>7-7-1</td><td>22.5</td><td>13</td><td>69</td><td>15</td><td>12</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>HOU</strong></td><td>6-9</td><td>20.6</td><td>8</td><td>77</td><td>9</td><td>5</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LV</strong></td><td>6-9</td><td>28.1</td><td>12</td><td>52</td><td>17</td><td>11</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>NYJ</strong></td><td>6-9</td><td>21.9</td><td>7</td><td>55</td><td>17</td><td>12</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TB</strong></td><td>6-9</td><td>22.1</td><td>21</td><td>81</td><td>8</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BAL</strong></td><td>5-9-1</td><td>25.7</td><td>5</td><td>56</td><td>16</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>5-10</td><td>29.8</td><td>6</td><td>53</td><td>14</td><td>5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NO</strong></td><td>5-10</td><td>26.5</td><td>11</td><td>66</td><td>12</td><td>10</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ARI</strong></td><td>4-11</td><td>30.9</td><td>8</td><td>57</td><td>12</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ATL</strong></td><td>4-11</td><td>25.3</td><td>6</td><td>55</td><td>12</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>IND</strong></td><td>4-11</td><td>26.1</td><td>5</td><td>69</td><td>10</td><td>6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PHI</strong></td><td>4-11</td><td>25.5</td><td>5</td><td>66</td><td>17</td><td>5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LAC</strong></td><td>3-12</td><td>26.0</td><td>13</td><td>63</td><td>17</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TEN</strong></td><td>3-12</td><td>27.2</td><td>9</td><td>44</td><td>8</td><td>6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MIA</strong></td><td>1-14</td><td>26.2</td><td>10</td><td>38</td><td>8</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      
+    </table>
+  </div>
+  
+</div>
+
+<h2 id="insights">Table Insights</h2>
+
+<div class="ins Cold">
+  <strong>PIT</strong> Offense <span class="tag Cold">Cold</span><br>
+  Pittsburgh&#39;s offense has been one of the worst in the league lately, averaging just 267 yards per game over the last three weeks compared to 318 for the season. The team has gone 0-2-1 in that stretch. Their EPA per play has dropped to -0.27, well below the season figure of -0.07.
+</div>
+
+<div class="ins Cold">
+  <strong>SF</strong> Offense <span class="tag Cold">Cold</span><br>
+  San Francisco&#39;s offense has cooled off noticeably, with EPA per play falling to +0.01 over the last three games after sitting at +0.16 for the season. Yardage has also dipped, from 390 yards per game on the season to 354 over the last three. The 49ers have still gone 2-1 in that span, but the offense is not playing up to its usual standard.
+</div>
+
+<div class="ins Hot">
+  <strong>LAC</strong> Offense <span class="tag Hot">Hot</span><br>
+  The Chargers&#39; offense has picked up steam recently, posting a +0.06 EPA per play over the last three games after a -0.09 mark for the season. They are also gaining more yards per game, up to 346 over the last three compared to 315 for the year. Los Angeles has gone 2-1 in that stretch.
+</div>
+
+<div class="ins Cold">
+  <strong>KC</strong> Offense <span class="tag Cold">Cold</span><br>
+  Kansas City&#39;s offense has slowed down, averaging just 299 yards per game over the last three weeks versus 373 for the season. Their EPA per play has dropped from +0.07 on the season to -0.07 recently. The Chiefs have gone 1-2 in that stretch.
+</div>
+
+<div class="ins Hot">
+  <strong>NYJ</strong> Defense <span class="tag Hot">Hot</span><br>
+  The Jets&#39; defense has been tough to score on lately, allowing only 12.7 points per game over the last three weeks compared to 21.9 for the season. Their EPA allowed per play dropped from +0.01 on the season to -0.14 in that span. New York has gone 2-1 during this stretch.
+</div>
+
+<div class="ins Hot">
+  <strong>JAX</strong> Defense <span class="tag Hot">Hot</span><br>
+  Jacksonville&#39;s defense has been outstanding recently, allowing just 14.3 points per game over the last three weeks and going a perfect 3-0. Their EPA allowed per play improved to -0.22 over that stretch, well below their already solid season mark of -0.11.
+</div>
+
+<div class="ins Hot">
+  <strong>CAR</strong> Defense <span class="tag Hot">Hot</span><br>
+  Carolina&#39;s defense has tightened up over the last three games, allowing 20.3 points per game compared to 25.3 for the season. Their EPA allowed per play improved from +0.02 on the year to -0.07 in that span. The Panthers have won all three of those games.
+</div>
+
+<div class="ins Hot">
+  <strong>HOU</strong> Defense <span class="tag Hot">Hot</span><br>
+  Houston&#39;s defense has been playing better than its season average lately, cutting points allowed from 20.6 per game on the season down to 17.0 over the last three weeks. Their EPA allowed per play improved from -0.03 to -0.11 in that stretch. The Texans have gone 1-2 in those games despite the strong defensive showing.
+</div>
+
+
+<h2 id="injuries">Injury Log</h2>
+<div class="note">Game statuses from the Week 16 report (going into these games), for QB, RB, WR and TE. Next week's report starts midweek.</div>
+<table>
+  <tr><th class="l">Player</th><th class="l">Team</th><th class="l">Status</th><th class="l">Injury</th></tr>
+  <tr><td class="l">Kedon Slovis <span class="ph">QB</span></td><td class="l">ARI</td><td class="l">Out</td><td class="l">Chest</td></tr>
+  <tr><td class="l">Bijan Robinson <span class="ph">RB</span></td><td class="l">ATL</td><td class="l">Out</td><td class="l">Knee</td></tr>
+  <tr><td class="l">Drake London <span class="ph">WR</span></td><td class="l">ATL</td><td class="l">Out</td><td class="l">Concussion</td></tr>
+  <tr><td class="l">Keleki Latu <span class="ph">TE</span></td><td class="l">BUF</td><td class="l">Out</td><td class="l">Thumb</td></tr>
+  <tr><td class="l">Camden Brown <span class="ph">WR</span></td><td class="l">DAL</td><td class="l">Out</td><td class="l">Collarbone</td></tr>
+  <tr><td class="l">Marlin Klein <span class="ph">TE</span></td><td class="l">HOU</td><td class="l">Out</td><td class="l">Concussion</td></tr>
+  <tr><td class="l">LeQuint Allen Jr. <span class="ph">RB</span></td><td class="l">JAX</td><td class="l">Out</td><td class="l">Shoulder</td></tr>
+  <tr><td class="l">Davante Adams <span class="ph">WR</span></td><td class="l">LA</td><td class="l">Out</td><td class="l">Hamstring</td></tr>
+  <tr><td class="l">Tre Harris <span class="ph">WR</span></td><td class="l">LAC</td><td class="l">Out</td><td class="l">Back</td></tr>
+  <tr><td class="l">Michael Mayer <span class="ph">TE</span></td><td class="l">LV</td><td class="l">Out</td><td class="l">Knee</td></tr>
+  <tr><td class="l">Jalen Reagor <span class="ph">WR</span></td><td class="l">MIA</td><td class="l">Out</td><td class="l">Groin</td></tr>
+  <tr><td class="l">Josh Oliver <span class="ph">TE</span></td><td class="l">MIN</td><td class="l">Out</td><td class="l">Biceps</td></tr>
+  <tr><td class="l">Drake Maye <span class="ph">QB</span></td><td class="l">NE</td><td class="l">Out</td><td class="l">Fibula</td></tr>
+  <tr><td class="l">Reggie Gilliam <span class="ph">FB</span></td><td class="l">NE</td><td class="l">Out</td><td class="l">Wrist</td></tr>
+  <tr><td class="l">TreVeyon Henderson <span class="ph">RB</span></td><td class="l">NE</td><td class="l">Out</td><td class="l">Illness</td></tr>
+  <tr><td class="l">Barion Brown <span class="ph">WR</span></td><td class="l">NO</td><td class="l">Out</td><td class="l">Knee</td></tr>
+  <tr><td class="l">Tyler Shough <span class="ph">QB</span></td><td class="l">NO</td><td class="l">Out</td><td class="l">Shoulder</td></tr>
+  <tr><td class="l">Darnell Mooney <span class="ph">WR</span></td><td class="l">NYG</td><td class="l">Out</td><td class="l">Knee</td></tr>
+  <tr><td class="l">Darius Cooper <span class="ph">WR</span></td><td class="l">PHI</td><td class="l">Out</td><td class="l">Knee</td></tr>
+  <tr><td class="l">Joe Milton III <span class="ph">QB</span></td><td class="l">PHI</td><td class="l">Out</td><td class="l">Ankle</td></tr>
+  <tr><td class="l">Saquon Barkley <span class="ph">RB</span></td><td class="l">PHI</td><td class="l">Out</td><td class="l">Neck</td></tr>
+  <tr><td class="l">Will Shipley <span class="ph">RB</span></td><td class="l">PHI</td><td class="l">Out</td><td class="l">Abdomen</td></tr>
+  <tr><td class="l">Mason Rudolph <span class="ph">QB</span></td><td class="l">PIT</td><td class="l">Out</td><td class="l">Hamstring</td></tr>
+  <tr><td class="l">Pat Freiermuth <span class="ph">TE</span></td><td class="l">PIT</td><td class="l">Out</td><td class="l">Knee</td></tr>
+  <tr><td class="l">Zach Charbonnet <span class="ph">RB</span></td><td class="l">SEA</td><td class="l">Out</td><td class="l">Concussion</td></tr>
+  <tr><td class="l">Deebo Samuel Sr. <span class="ph">WR</span></td><td class="l">SF</td><td class="l">Out</td><td class="l">Shoulder</td></tr>
+  <tr><td class="l">Mike Evans <span class="ph">WR</span></td><td class="l">SF</td><td class="l">Out</td><td class="l">Achilles</td></tr>
+  <tr><td class="l">Bucky Irving <span class="ph">RB</span></td><td class="l">TB</td><td class="l">Out</td><td class="l">Ankle</td></tr>
+  <tr><td class="l">Carnell Tate <span class="ph">WR</span></td><td class="l">TEN</td><td class="l">Out</td><td class="l">Ankle</td></tr>
+  <tr><td class="l">Treylon Burks <span class="ph">WR</span></td><td class="l">WAS</td><td class="l">Out</td><td class="l">Quadricep</td></tr>
+  <tr><td class="l">Darren Waller <span class="ph">TE</span></td><td class="l">CAR</td><td class="l">Doubtful</td><td class="l">Knee</td></tr>
+  <tr><td class="l">Ke&#39;Shawn Williams <span class="ph">WR</span></td><td class="l">ARI</td><td class="l">Questionable</td><td class="l">Knee</td></tr>
+  <tr><td class="l">Jalen Coker <span class="ph">WR</span></td><td class="l">CAR</td><td class="l">Questionable</td><td class="l">Quadricep</td></tr>
+  <tr><td class="l">Zavier Scott <span class="ph">RB</span></td><td class="l">CHI</td><td class="l">Questionable</td><td class="l">Thumb</td></tr>
+  <tr><td class="l">Chase Brown <span class="ph">RB</span></td><td class="l">CIN</td><td class="l">Questionable</td><td class="l">Ankle</td></tr>
+  <tr><td class="l">Colbie Young <span class="ph">WR</span></td><td class="l">CIN</td><td class="l">Questionable</td><td class="l">Ribs</td></tr>
+  <tr><td class="l">Tyler Goodson <span class="ph">RB</span></td><td class="l">DAL</td><td class="l">Questionable</td><td class="l">Knee</td></tr>
+  <tr><td class="l">Amon-Ra St. Brown <span class="ph">WR</span></td><td class="l">DET</td><td class="l">Questionable</td><td class="l">Ribs</td></tr>
+  <tr><td class="l">Isiah Pacheco <span class="ph">RB</span></td><td class="l">DET</td><td class="l">Questionable</td><td class="l">Ankle</td></tr>
+  <tr><td class="l">Tank Dell <span class="ph">WR</span></td><td class="l">HOU</td><td class="l">Questionable</td><td class="l">Abdomen</td></tr>
+  <tr><td class="l">David Njoku <span class="ph">TE</span></td><td class="l">LAC</td><td class="l">Questionable</td><td class="l">Foot</td></tr>
+  <tr><td class="l">Kimani Vidal <span class="ph">RB</span></td><td class="l">LAC</td><td class="l">Questionable</td><td class="l">Knee</td></tr>
+  <tr><td class="l">Rhamondre Stevenson <span class="ph">RB</span></td><td class="l">NE</td><td class="l">Questionable</td><td class="l">Knee</td></tr>
+  <tr><td class="l">Tommy DeVito <span class="ph">QB</span></td><td class="l">NE</td><td class="l">Questionable</td><td class="l">Chest</td></tr>
+  <tr><td class="l">Jeremy Ruckert <span class="ph">TE</span></td><td class="l">NYJ</td><td class="l">Questionable</td><td class="l">Elbow</td></tr>
+  <tr><td class="l">Irvin Charles <span class="ph">WR</span></td><td class="l">SEA</td><td class="l">Questionable</td><td class="l">Ribs</td></tr>
+  <tr><td class="l">Isaac Guerendo <span class="ph">RB</span></td><td class="l">SF</td><td class="l">Questionable</td><td class="l">Pectoral</td></tr>
+  
+</table>
+
+
+</div>
+<footer>Data: <a href="https://github.com/nflverse/nflverse-data">nflverse</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Team tables and tags are calculated by Compass from that data.</footer>
+</div>
+</body>
+</html>
