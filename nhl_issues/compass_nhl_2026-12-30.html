@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compass NHL · Wednesday, December 30, 2026</title>
+<style>
+body{margin:0;padding:2rem 1rem;background:#D8D5CE;font-family:'DM Sans',Helvetica,Arial,sans-serif;color:#111}
+.wrap{max-width:660px;margin:0 auto;background:#F7F5F0;box-shadow:0 2px 24px rgba(0,0,0,.10)}
+.mono,th,.tabs label,.tag{font-family:'DM Mono',ui-monospace,Menlo,monospace}
+.head{background:#1B3A6B;color:#fff}
+.head .top{display:flex;justify-content:space-between;align-items:center;padding:18px 32px 14px}
+.head img{height:58px;mix-blend-mode:screen;display:block}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.65)}
+nav{display:flex;gap:18px;padding:0 32px;border-top:1px solid rgba(255,255,255,.1)}
+nav a{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7);text-decoration:none;padding:10px 0}
+.strip{background:#152E56;color:#fff;padding:10px 32px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.strip span+span{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:400}
+.pad{padding:0 32px 28px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;padding:22px 0 11px;margin:0 0 16px;border-bottom:2px solid #111}
+h3{font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin:22px 0 6px}
+.note{font-size:11px;color:#6B6860;line-height:1.7;margin-bottom:12px}
+.box{background:#fff;border:1px solid #E0DDD6;margin-bottom:14px}
+.score{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E0DDD6;padding:12px 16px;gap:12px}
+.score .names{font-size:14px;font-weight:600;line-height:1.4}
+.score .venue{font-size:9px;color:#6B6860;margin-top:4px}
+.pts{display:flex;gap:18px;text-align:center}
+.pts div{font-size:22px;font-weight:600}
+.pts small{display:block;font-size:8px;letter-spacing:2px;color:#6B6860}
+.win{color:#1A6B3C}
+.sides{display:grid;grid-template-columns:1fr 1fr}
+.side{padding:12px 16px;min-width:0}
+.side+.side{border-left:1px solid #E0DDD6}
+.label{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#6B6860;margin:8px 0 4px}
+.name{font-size:13px;font-weight:600}
+.line{font-size:10px;background:#F7F5F0;padding:3px 7px;margin-top:3px}
+.perf{background:#EEF4FF;border-left:2px solid #1B3A6B;padding:5px 8px}
+.perf div{font-size:11px;font-weight:500;margin:3px 0}
+.perf span{display:block;font-size:9px;color:#1B3A6B;font-weight:400}
+.scroll{overflow-x:auto}
+.new{font-size:8px;letter-spacing:1px;text-transform:uppercase;background:#F0D9D5;color:#A8301F;padding:1px 4px}
+.take{margin-top:8px;padding-top:7px;border-top:1px solid #E0DDD6;font-size:11px;line-height:1.6}
+.ph{color:#9B9890;font-style:italic}
+.tabs input{position:absolute;opacity:0}
+.tabs label{display:inline-block;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:7px 12px;border:1px solid #D0CCC4;background:#fff;cursor:pointer}
+.tabs input:checked+label{background:#111;color:#fff}
+.tabs input:focus-visible+label{outline:2px solid #1B3A6B}
+.tabs .panel{display:none;margin-top:8px}
+.tabs input.i-l5:checked~.p-l5{display:block}
+.tabs input.i-l10:checked~.p-l10{display:block}
+.tabs input.i-season:checked~.p-season{display:block}
+
+table{width:100%;border-collapse:collapse;border:1px solid #D0CCC4;background:#fff;font-size:11px}
+th{background:#1B3A6B;color:#fff;font-size:8px;letter-spacing:1px;text-transform:uppercase;font-weight:500;padding:7px 5px;text-align:right}
+td{padding:6px 5px;text-align:right;border-bottom:1px solid #E0DDD6;white-space:nowrap}
+th.l,td.l{text-align:left}
+tr.Hot td{background:#E8F2EC}
+tr.Cold td{background:#F5EAE8}
+.tag{font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;background:#EFECE6;color:#6B6860}
+.tag.Hot{background:#D5EADD;color:#1A6B3C}
+.tag.Cold{background:#F0D9D5;color:#C13B2A}
+.ins{background:#fff;border-left:2px solid #1A6B3C;padding:10px 16px;margin-bottom:10px;font-size:12px;line-height:1.7}
+.ins.Cold{border-color:#C13B2A}
+.tracker{display:block;background:#1B3A6B;color:#fff;text-align:center;padding:14px;margin-top:22px;font-size:12px;font-weight:600;text-decoration:none}
+.tracker.off{background:#EFECE6;color:#6B6860;border:1px dashed #B8B4AA}
+footer{padding:16px 32px;font-size:10px;color:#6B6860;border-top:1px solid #E0DDD6;line-height:1.7}
+footer a{color:#1B3A6B}
+@media (max-width:600px){
+ .tabs .panel td{white-space:normal}
+ body{padding:0}
+ .pad,.head .top,nav,.strip,footer{padding-left:12px;padding-right:12px}
+ .sides{grid-template-columns:1fr}
+ .side+.side{border-left:none;border-top:2px solid #E0DDD6}
+ table{font-size:10px}
+ th,td{padding:5px 2px}
+ th{letter-spacing:0;font-size:7px}
+ .tag{padding:1px 3px;letter-spacing:0;font-size:7px}
+ }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head">
+  <div class="top">
+    <img src="https://raw.githubusercontent.com/xgrantgamble/compassIssues/main/assets/CompassLogoV1.png" alt="Compass">
+    <div class="kicker mono">NHL Recaps</div>
+  </div>
+  <nav class="mono"><a href="#recaps">Recaps</a><a href="#rankings">Rankings</a><a href="#insights">Insights</a><a href="#injuries">Injuries</a></nav>
+</div>
+<div class="strip"><span>Games of Wednesday, December 30, 2026</span><span class="mono">5 games</span></div>
+<div class="pad">
+
+<h2 id="recaps">Game Recaps</h2>
+
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="win">Washington Capitals (WSH)</span> @ <span class="">New York Islanders (NYI)</span></div>
+      <div class="venue mono">UBS Arena</div>
+    </div>
+    <div class="pts"><div class="win"><small class="mono">WSH</small>4</div><div class=""><small class="mono">NYI</small>2</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+    
+      <div class="label mono">WSH Scorers</div>
+      <div class="perf"><div>Pierre-Luc Dubois<span class="mono">2 G · 1 A · 3 SOG</span></div><div>Aliaksei Protas<span class="mono">1 G · 1 A · 3 SOG</span></div><div>Ilya Protas<span class="mono">0 G · 2 A · 2 SOG</span></div><div>Alex Tuch<span class="mono">1 G · 0 A · 5 SOG</span></div></div>
+      
+    
+      <div class="label mono">WSH Goaltending</div>
+      <div class="perf"><div>Logan Thompson<span class="mono">18 of 20 saved</span></div></div>
+      
+    
+      <div class="take"><div class="label mono">Insight</div>Caps won 4-2 on the road against the Islanders. Pierre-Luc Dubois had 2 goals and an assist, Aliaksei Protas added a goal and an assist, Alex Tuch scored with 5 shots, and Logan Thompson stopped 18 of 20.</div>
+    </div>
+  
+    <div class="side">
+    
+      <div class="label mono">NYI Scorers</div>
+      <div class="perf"><div>Emil Heineman<span class="mono">1 G · 0 A · 1 SOG</span></div><div>Jean-Gabriel Pageau<span class="mono">1 G · 0 A · 5 SOG</span></div><div>Adam Pelech<span class="mono">0 G · 1 A · 2 SOG</span></div><div>Brayden Schenn<span class="mono">0 G · 1 A · 2 SOG</span></div></div>
+      
+    
+      <div class="label mono">NYI Goaltending</div>
+      <div class="perf"><div>Ilya Sorokin<span class="mono">35 of 38 saved</span></div></div>
+      
+    
+      <div class="take"><div class="label mono">Insight</div>The Islanders lost at home to Washington 4-2. Sorokin stopped 35 of 38 shots, while Heineman and Pageau each scored and Pelech and Schenn each added an assist.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="">Buffalo Sabres (BUF)</span> @ <span class="win">Florida Panthers (FLA)</span></div>
+      <div class="venue mono">Amerant Bank Arena · Overtime</div>
+    </div>
+    <div class="pts"><div class=""><small class="mono">BUF</small>3</div><div class="win"><small class="mono">FLA</small>4</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+    
+      <div class="label mono">BUF Scorers</div>
+      <div class="perf"><div>Zach Benson<span class="mono">1 G · 1 A · 5 SOG</span></div><div>Jiri Kulich<span class="mono">1 G · 0 A · 4 SOG</span></div><div>Jason Polin<span class="mono">1 G · 0 A · 3 SOG</span></div><div>Beck Malenstyn<span class="mono">0 G · 1 A · 1 SOG</span></div></div>
+      
+    
+      <div class="label mono">BUF Goaltending</div>
+      <div class="perf"><div>Ukko-Pekka Luukkonen<span class="mono">34 of 37 saved</span></div></div>
+      
+    
+      <div class="take"><div class="label mono">Insight</div>Sabres lost 3-4 in overtime on the road. Zach Benson had a goal and an assist, Jiri Kulich and Jason Polin each scored, and Ukko-Pekka Luukkonen stopped 34 of 37.</div>
+    </div>
+  
+    <div class="side">
+    
+      <div class="label mono">FLA Scorers</div>
+      <div class="perf"><div>Matthew Tkachuk<span class="mono">1 G · 0 A · 2 SOG</span></div><div>Sam Reinhart<span class="mono">1 G · 0 A · 7 SOG</span></div><div>Uvis Balinskis<span class="mono">1 G · 0 A · 3 SOG</span></div><div>Aleksander Barkov<span class="mono">0 G · 1 A · 0 SOG</span></div></div>
+      
+    
+      <div class="label mono">FLA Goaltending</div>
+      <div class="perf"><div>Jacob Markstrom<span class="mono">31 of 34 saved</span></div></div>
+      
+    
+      <div class="take"><div class="label mono">Insight</div>Panthers won 4-3 in overtime at home. Matthew Tkachuk, Sam Reinhart, and Uvis Balinskis all scored, and Jacob Markstrom stopped 31 of 34.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="win">Edmonton Oilers (EDM)</span> @ <span class="">Boston Bruins (BOS)</span></div>
+      <div class="venue mono">TD Garden</div>
+    </div>
+    <div class="pts"><div class="win"><small class="mono">EDM</small>4</div><div class=""><small class="mono">BOS</small>1</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+    
+      <div class="label mono">EDM Scorers</div>
+      <div class="perf"><div>Evan Bouchard<span class="mono">1 G · 1 A · 5 SOG</span></div><div>Connor McDavid<span class="mono">0 G · 2 A · 4 SOG</span></div><div>Ryan Nugent-Hopkins<span class="mono">0 G · 2 A · 0 SOG</span></div><div>Colton Dach<span class="mono">1 G · 0 A · 1 SOG</span></div></div>
+      
+    
+      <div class="label mono">EDM Goaltending</div>
+      <div class="perf"><div>Devon Levi<span class="mono">27 of 28 saved</span></div></div>
+      
+    
+      <div class="take"><div class="label mono">Insight</div>Oilers won 4-1 on the road. Evan Bouchard had a goal and an assist, Connor McDavid and Ryan Nugent-Hopkins each picked up two assists, and Devon Levi stopped 27 of 28.</div>
+    </div>
+  
+    <div class="side">
+    
+      <div class="label mono">BOS Scorers</div>
+      <div class="perf"><div>Tanner Jeannot<span class="mono">1 G · 0 A · 2 SOG</span></div><div>Connor Clifton<span class="mono">0 G · 1 A · 0 SOG</span></div><div>Ivan Ivan<span class="mono">0 G · 1 A · 1 SOG</span></div></div>
+      
+    
+      <div class="label mono">BOS Goaltending</div>
+      <div class="perf"><div>Michael DiPietro<span class="mono">24 of 27 saved</span></div></div>
+      
+    
+      <div class="take"><div class="label mono">Insight</div>Bruins lost 1-4 at home. Tanner Jeannot had the lone goal and Michael DiPietro stopped 24 of 27 in net.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="">Seattle Kraken (SEA)</span> @ <span class="win">Vancouver Canucks (VAN)</span></div>
+      <div class="venue mono">Rogers Arena</div>
+    </div>
+    <div class="pts"><div class=""><small class="mono">SEA</small>1</div><div class="win"><small class="mono">VAN</small>3</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+    
+      <div class="label mono">SEA Scorers</div>
+      <div class="perf"><div>Matthew Wood<span class="mono">1 G · 0 A · 3 SOG</span></div><div>Jordan Eberle<span class="mono">0 G · 1 A · 3 SOG</span></div></div>
+      
+    
+      <div class="label mono">SEA Goaltending</div>
+      <div class="perf"><div>Joey Daccord<span class="mono">18 of 21 saved</span></div></div>
+      
+    
+      <div class="take"><div class="label mono">Insight</div>Kraken lost 1-3 on the road. Matthew Wood scored and Joey Daccord stopped 18 of 21.</div>
+    </div>
+  
+    <div class="side">
+    
+      <div class="label mono">VAN Scorers</div>
+      <div class="perf"><div>Brendan Gallagher<span class="mono">1 G · 0 A · 3 SOG</span></div><div>Drew O&#39;Connor<span class="mono">1 G · 0 A · 1 SOG</span></div><div>Liam Ohgren<span class="mono">1 G · 0 A · 4 SOG</span></div><div>Chase Wouters<span class="mono">0 G · 1 A · 0 SOG</span></div></div>
+      
+    
+      <div class="label mono">VAN Goaltending</div>
+      <div class="perf"><div>Leevi Meriläinen<span class="mono">28 of 29 saved</span></div><div>Kevin Lankinen<span class="mono">0 of 0 saved</span></div></div>
+      
+    
+      <div class="take"><div class="label mono">Insight</div>Canucks won 3-1 at home. Brendan Gallagher, Drew O&#39;Connor, and Liam Ohgren each scored, and Leevi Merilanen stopped 28 of 29.</div>
+    </div>
+  
+  </div>
+</div>
+
+<div class="box">
+  <div class="score">
+    <div>
+      <div class="names"><span class="">Toronto Maple Leafs (TOR)</span> @ <span class="win">Los Angeles Kings (LAK)</span></div>
+      <div class="venue mono">Crypto.com Arena</div>
+    </div>
+    <div class="pts"><div class=""><small class="mono">TOR</small>2</div><div class="win"><small class="mono">LAK</small>3</div></div>
+  </div>
+  <div class="sides">
+  
+    <div class="side">
+    
+      <div class="label mono">TOR Scorers</div>
+      <div class="perf"><div>Jack Roslovic<span class="mono">1 G · 0 A · 5 SOG</span></div><div>John Tavares<span class="mono">1 G · 0 A · 3 SOG</span></div><div>Auston Matthews<span class="mono">0 G · 1 A · 1 SOG</span></div><div>Gavin McKenna<span class="mono">0 G · 1 A · 0 SOG</span></div></div>
+      
+    
+      <div class="label mono">TOR Goaltending</div>
+      <div class="perf"><div>Sergei Bobrovsky<span class="mono">19 of 22 saved</span></div></div>
+      
+    
+      <div class="take"><div class="label mono">Insight</div>The Toronto Maple Leafs lost to the Los Angeles Kings 3-2 on the road.</div>
+    </div>
+  
+    <div class="side">
+    
+      <div class="label mono">LAK Scorers</div>
+      <div class="perf"><div>Alex Laferriere<span class="mono">2 G · 0 A · 3 SOG</span></div><div>Joel Armia<span class="mono">1 G · 0 A · 3 SOG</span></div><div>Artemi Panarin<span class="mono">0 G · 1 A · 3 SOG</span></div><div>Brandt Clarke<span class="mono">0 G · 1 A · 1 SOG</span></div></div>
+      
+    
+      <div class="label mono">LAK Goaltending</div>
+      <div class="perf"><div>Anton Forsberg<span class="mono">29 of 31 saved</span></div></div>
+      
+    
+      <div class="take"><div class="label mono">Insight</div>Kings won 3-2 at home. Alex Laferriere scored twice and Joel Armia added a goal, while Anton Forsberg stopped 29 of 31.</div>
+    </div>
+  
+  </div>
+</div>
+
+
+<h2 id="rankings">Rolling Performance Tables</h2>
+<div class="note">
+  Records read wins-losses-overtime losses. Numbers are per game except PPG (power play goals), which is the total for the window. Last 5 and Last 10 mean the team's own games. Teams are sorted by record in the window, then by season record.<br>
+  <strong>Tag:</strong> compares a team's last 10 games with its own season average, after checking how tough the opponents were. <span class="tag Hot">Hot</span> is clearly better and <span class="tag Cold">Cold</span> clearly worse. A team that won 7 or more of its last 10 is never Cold, one that won 3 or fewer is never Hot, and nobody is tagged before 20 games.
+</div>
+
+
+
+
+<h3>Offense · tag based on goals per game</h3>
+<div class="tabs">
+  <input type="radio" name="t1" id="t1-l5" class="i-l5" checked><label for="t1-l5">Last 5</label><input type="radio" name="t1" id="t1-l10" class="i-l10" ><label for="t1-l10">Last 10</label><input type="radio" name="t1" id="t1-season" class="i-season" ><label for="t1-season">Season</label>
+  
+  <div class="panel p-l5 scroll">
+
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>GF</th><th>SOG</th><th>SH%</th><th>PPG</th><th class="l">Tag</th></tr>
+      <tr class="Neutral"><td class="l"><strong>CAR</strong></td><td>4-1</td><td>5.20</td><td>32.2</td><td>16.1</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>EDM</strong></td><td>4-1</td><td>3.20</td><td>26.2</td><td>12.2</td><td>5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>FLA</strong></td><td>4-1</td><td>4.00</td><td>38.2</td><td>10.5</td><td>7</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NSH</strong></td><td>3-0-2</td><td>3.00</td><td>33.4</td><td>9.0</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WSH</strong></td><td>4-1</td><td>3.80</td><td>33.2</td><td>11.4</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SJS</strong></td><td>4-1</td><td>3.40</td><td>21.2</td><td>16.0</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LAK</strong></td><td>4-1</td><td>4.20</td><td>26.2</td><td>16.0</td><td>5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>COL</strong></td><td>3-1-1</td><td>4.20</td><td>35.8</td><td>11.7</td><td>6</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MTL</strong></td><td>3-1-1</td><td>3.20</td><td>27.2</td><td>11.8</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BUF</strong></td><td>3-1-1</td><td>3.80</td><td>28.4</td><td>13.4</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYR</strong></td><td>3-1-1</td><td>3.20</td><td>22.2</td><td>14.4</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>CBJ</strong></td><td>3-1-1</td><td>3.80</td><td>28.0</td><td>13.6</td><td>2</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VGK</strong></td><td>2-1-2</td><td>3.20</td><td>23.2</td><td>13.8</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYI</strong></td><td>3-2</td><td>3.00</td><td>25.6</td><td>11.7</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>STL</strong></td><td>3-2</td><td>3.80</td><td>28.2</td><td>13.5</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WPG</strong></td><td>3-2</td><td>2.60</td><td>30.2</td><td>8.6</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>DET</strong></td><td>3-2</td><td>4.20</td><td>25.8</td><td>16.3</td><td>3</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>MIN</strong></td><td>2-2-1</td><td>3.00</td><td>32.2</td><td>9.3</td><td>6</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>OTT</strong></td><td>2-2-1</td><td>3.00</td><td>25.6</td><td>11.7</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>2-2-1</td><td>3.20</td><td>30.2</td><td>10.6</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>UTA</strong></td><td>2-2-1</td><td>1.80</td><td>28.8</td><td>6.2</td><td>1</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PHI</strong></td><td>2-2-1</td><td>2.80</td><td>23.4</td><td>12.0</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CGY</strong></td><td>2-2-1</td><td>2.60</td><td>27.0</td><td>9.6</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BOS</strong></td><td>2-3</td><td>2.60</td><td>22.4</td><td>11.6</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SEA</strong></td><td>1-2-2</td><td>2.80</td><td>31.2</td><td>9.0</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>ANA</strong></td><td>2-3</td><td>2.60</td><td>29.2</td><td>8.9</td><td>1</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CHI</strong></td><td>2-3</td><td>2.60</td><td>27.2</td><td>9.6</td><td>1</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VAN</strong></td><td>2-3</td><td>2.40</td><td>22.4</td><td>10.7</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PIT</strong></td><td>1-3-1</td><td>3.20</td><td>25.0</td><td>12.8</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TOR</strong></td><td>1-3-1</td><td>2.40</td><td>28.0</td><td>8.6</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TBL</strong></td><td>0-3-2</td><td>1.80</td><td>23.0</td><td>7.8</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>NJD</strong></td><td>0-5</td><td>1.60</td><td>24.8</td><td>6.5</td><td>1</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      
+    </table>
+  </div>
+  
+  <div class="panel p-l10 scroll">
+
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>GF</th><th>SOG</th><th>SH%</th><th>PPG</th><th class="l">Tag</th></tr>
+      <tr class="Neutral"><td class="l"><strong>CAR</strong></td><td>8-2</td><td>4.70</td><td>32.7</td><td>14.4</td><td>7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>EDM</strong></td><td>8-2</td><td>3.10</td><td>26.2</td><td>11.8</td><td>9</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>FLA</strong></td><td>7-1-2</td><td>4.00</td><td>34.0</td><td>11.8</td><td>11</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WSH</strong></td><td>8-2</td><td>3.50</td><td>30.1</td><td>11.6</td><td>7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SJS</strong></td><td>8-2</td><td>3.90</td><td>25.5</td><td>15.3</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BUF</strong></td><td>7-2-1</td><td>3.50</td><td>28.2</td><td>12.4</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>OTT</strong></td><td>6-2-2</td><td>3.20</td><td>23.3</td><td>13.7</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NSH</strong></td><td>6-2-2</td><td>3.50</td><td>31.4</td><td>11.1</td><td>6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MTL</strong></td><td>5-2-3</td><td>3.40</td><td>26.7</td><td>12.7</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYR</strong></td><td>6-3-1</td><td>2.80</td><td>23.6</td><td>11.9</td><td>8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>COL</strong></td><td>5-3-2</td><td>3.10</td><td>34.5</td><td>9.0</td><td>8</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>UTA</strong></td><td>5-3-2</td><td>2.50</td><td>27.0</td><td>9.3</td><td>4</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WPG</strong></td><td>6-4</td><td>2.80</td><td>28.0</td><td>10.0</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>DET</strong></td><td>5-3-2</td><td>3.80</td><td>28.1</td><td>13.5</td><td>5</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>MIN</strong></td><td>5-4-1</td><td>2.80</td><td>31.7</td><td>8.8</td><td>7</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VGK</strong></td><td>3-2-5</td><td>3.10</td><td>26.7</td><td>11.6</td><td>9</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>5-4-1</td><td>3.40</td><td>28.3</td><td>12.0</td><td>7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYI</strong></td><td>5-4-1</td><td>2.80</td><td>29.2</td><td>9.6</td><td>5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LAK</strong></td><td>5-4-1</td><td>3.30</td><td>29.9</td><td>11.0</td><td>7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>CBJ</strong></td><td>5-4-1</td><td>3.40</td><td>27.3</td><td>12.5</td><td>3</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>ANA</strong></td><td>5-4-1</td><td>2.80</td><td>27.9</td><td>10.0</td><td>3</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PHI</strong></td><td>5-4-1</td><td>3.00</td><td>25.6</td><td>11.7</td><td>3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PIT</strong></td><td>5-4-1</td><td>3.20</td><td>24.7</td><td>13.0</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CGY</strong></td><td>4-4-2</td><td>2.80</td><td>28.1</td><td>10.0</td><td>4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TBL</strong></td><td>3-4-3</td><td>2.80</td><td>26.6</td><td>10.5</td><td>6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>STL</strong></td><td>4-5-1</td><td>3.20</td><td>26.8</td><td>11.9</td><td>6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SEA</strong></td><td>2-3-5</td><td>3.40</td><td>27.1</td><td>12.5</td><td>7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>NJD</strong></td><td>4-6</td><td>2.90</td><td>25.6</td><td>11.3</td><td>5</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BOS</strong></td><td>3-7</td><td>2.60</td><td>24.5</td><td>10.6</td><td>6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TOR</strong></td><td>2-6-2</td><td>2.30</td><td>25.5</td><td>9.0</td><td>1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VAN</strong></td><td>3-7</td><td>2.20</td><td>24.1</td><td>9.1</td><td>2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CHI</strong></td><td>2-8</td><td>2.00</td><td>24.3</td><td>8.2</td><td>1</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      
+    </table>
+  </div>
+  
+  <div class="panel p-season scroll">
+
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>GF</th><th>SOG</th><th>SH%</th><th>PPG</th><th class="l">Tag</th></tr>
+      <tr class="Neutral"><td class="l"><strong>CAR</strong></td><td>30-6-3</td><td>4.21</td><td>33.7</td><td>12.5</td><td>33</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>EDM</strong></td><td>29-9-4</td><td>3.60</td><td>25.5</td><td>14.1</td><td>40</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>MIN</strong></td><td>25-9-7</td><td>3.44</td><td>29.2</td><td>11.8</td><td>31</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>COL</strong></td><td>23-10-5</td><td>3.87</td><td>31.5</td><td>12.3</td><td>30</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>FLA</strong></td><td>24-11-5</td><td>3.38</td><td>29.8</td><td>11.3</td><td>35</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>OTT</strong></td><td>24-11-5</td><td>3.20</td><td>25.5</td><td>12.5</td><td>16</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>NJD</strong></td><td>27-14</td><td>3.80</td><td>30.9</td><td>12.3</td><td>26</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VGK</strong></td><td>21-9-11</td><td>3.41</td><td>28.7</td><td>11.9</td><td>37</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NSH</strong></td><td>21-10-9</td><td>3.25</td><td>27.9</td><td>11.6</td><td>29</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>22-13-3</td><td>3.08</td><td>26.7</td><td>11.5</td><td>23</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WSH</strong></td><td>22-15</td><td>3.65</td><td>29.3</td><td>12.5</td><td>26</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MTL</strong></td><td>20-13-8</td><td>2.93</td><td>27.3</td><td>10.7</td><td>19</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BUF</strong></td><td>20-14-6</td><td>3.27</td><td>27.2</td><td>12.0</td><td>17</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TBL</strong></td><td>20-14-6</td><td>3.05</td><td>28.1</td><td>10.9</td><td>23</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>UTA</strong></td><td>21-15-5</td><td>3.15</td><td>28.6</td><td>11.0</td><td>32</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYI</strong></td><td>19-14-7</td><td>2.90</td><td>26.8</td><td>10.8</td><td>18</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYR</strong></td><td>21-16-3</td><td>2.88</td><td>25.4</td><td>11.3</td><td>28</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>STL</strong></td><td>21-16-4</td><td>3.34</td><td>26.3</td><td>12.7</td><td>23</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WPG</strong></td><td>20-16-5</td><td>3.02</td><td>27.1</td><td>11.1</td><td>23</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BOS</strong></td><td>21-18-1</td><td>3.33</td><td>26.6</td><td>12.5</td><td>28</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SJS</strong></td><td>21-19-3</td><td>2.95</td><td>26.9</td><td>11.0</td><td>33</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LAK</strong></td><td>18-17-3</td><td>3.16</td><td>28.1</td><td>11.2</td><td>28</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SEA</strong></td><td>16-15-7</td><td>3.32</td><td>25.0</td><td>13.2</td><td>22</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>CBJ</strong></td><td>19-18-2</td><td>2.87</td><td>26.7</td><td>10.7</td><td>16</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>ANA</strong></td><td>19-19-3</td><td>3.56</td><td>26.9</td><td>13.2</td><td>37</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PHI</strong></td><td>15-19-7</td><td>2.68</td><td>24.9</td><td>10.8</td><td>23</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CGY</strong></td><td>16-20-4</td><td>2.52</td><td>27.8</td><td>9.1</td><td>20</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>DET</strong></td><td>15-20-5</td><td>2.80</td><td>28.1</td><td>10.0</td><td>21</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PIT</strong></td><td>15-21-3</td><td>3.10</td><td>27.3</td><td>11.4</td><td>18</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CHI</strong></td><td>14-22-2</td><td>2.50</td><td>23.2</td><td>10.8</td><td>21</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TOR</strong></td><td>13-22-7</td><td>2.79</td><td>26.9</td><td>10.3</td><td>24</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VAN</strong></td><td>9-31-2</td><td>2.57</td><td>22.7</td><td>11.3</td><td>24</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      
+    </table>
+  </div>
+  
+</div>
+
+
+<h3>Defense · tag based on goals allowed per game</h3>
+<div class="tabs">
+  <input type="radio" name="t2" id="t2-l5" class="i-l5" checked><label for="t2-l5">Last 5</label><input type="radio" name="t2" id="t2-l10" class="i-l10" ><label for="t2-l10">Last 10</label><input type="radio" name="t2" id="t2-season" class="i-season" ><label for="t2-season">Season</label>
+  
+  <div class="panel p-l5 scroll">
+
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>GA</th><th>SA</th><th>BLK</th><th>HIT</th><th>TK</th><th class="l">Tag</th></tr>
+      <tr class="Neutral"><td class="l"><strong>CAR</strong></td><td>4-1</td><td>3.00</td><td>23.0</td><td>11.4</td><td>17.8</td><td>5.2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>EDM</strong></td><td>4-1</td><td>2.40</td><td>28.4</td><td>14.0</td><td>22.8</td><td>3.8</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>FLA</strong></td><td>4-1</td><td>2.80</td><td>28.2</td><td>11.4</td><td>26.2</td><td>2.6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NSH</strong></td><td>3-0-2</td><td>2.60</td><td>30.2</td><td>12.8</td><td>21.2</td><td>3.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>WSH</strong></td><td>4-1</td><td>2.60</td><td>24.2</td><td>12.6</td><td>20.4</td><td>5.8</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>SJS</strong></td><td>4-1</td><td>2.20</td><td>27.2</td><td>11.6</td><td>20.0</td><td>5.8</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LAK</strong></td><td>4-1</td><td>2.40</td><td>28.4</td><td>15.0</td><td>17.8</td><td>2.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>COL</strong></td><td>3-1-1</td><td>3.60</td><td>29.8</td><td>17.8</td><td>14.0</td><td>3.2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MTL</strong></td><td>3-1-1</td><td>3.00</td><td>30.0</td><td>11.8</td><td>24.0</td><td>4.0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BUF</strong></td><td>3-1-1</td><td>3.20</td><td>29.8</td><td>16.0</td><td>18.4</td><td>4.2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYR</strong></td><td>3-1-1</td><td>3.40</td><td>26.8</td><td>16.4</td><td>19.8</td><td>4.0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CBJ</strong></td><td>3-1-1</td><td>3.80</td><td>28.0</td><td>11.8</td><td>13.4</td><td>3.6</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VGK</strong></td><td>2-1-2</td><td>2.80</td><td>29.2</td><td>17.2</td><td>21.6</td><td>3.4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYI</strong></td><td>3-2</td><td>3.00</td><td>28.2</td><td>15.6</td><td>20.8</td><td>4.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>STL</strong></td><td>3-2</td><td>3.40</td><td>29.8</td><td>15.6</td><td>15.6</td><td>2.4</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WPG</strong></td><td>3-2</td><td>3.20</td><td>30.4</td><td>14.8</td><td>23.4</td><td>4.0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DET</strong></td><td>3-2</td><td>2.80</td><td>28.2</td><td>14.6</td><td>18.6</td><td>4.6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>MIN</strong></td><td>2-2-1</td><td>4.20</td><td>23.2</td><td>13.2</td><td>24.4</td><td>3.6</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>OTT</strong></td><td>2-2-1</td><td>3.00</td><td>26.6</td><td>15.6</td><td>23.4</td><td>4.2</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>2-2-1</td><td>3.40</td><td>27.0</td><td>9.6</td><td>21.2</td><td>3.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>UTA</strong></td><td>2-2-1</td><td>2.80</td><td>24.6</td><td>8.4</td><td>24.0</td><td>3.8</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>PHI</strong></td><td>2-2-1</td><td>2.60</td><td>29.2</td><td>13.8</td><td>23.8</td><td>4.0</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CGY</strong></td><td>2-2-1</td><td>3.00</td><td>30.4</td><td>14.6</td><td>24.6</td><td>4.6</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BOS</strong></td><td>2-3</td><td>3.20</td><td>28.4</td><td>16.4</td><td>20.4</td><td>3.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SEA</strong></td><td>1-2-2</td><td>3.80</td><td>28.2</td><td>14.0</td><td>18.8</td><td>2.0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ANA</strong></td><td>2-3</td><td>3.00</td><td>27.8</td><td>13.2</td><td>20.0</td><td>3.2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CHI</strong></td><td>2-3</td><td>3.80</td><td>24.6</td><td>11.4</td><td>18.4</td><td>2.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VAN</strong></td><td>2-3</td><td>1.80</td><td>27.0</td><td>12.8</td><td>20.8</td><td>3.0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PIT</strong></td><td>1-3-1</td><td>5.20</td><td>32.4</td><td>13.2</td><td>14.6</td><td>4.2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TOR</strong></td><td>1-3-1</td><td>3.40</td><td>29.6</td><td>13.8</td><td>23.6</td><td>4.6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TBL</strong></td><td>0-3-2</td><td>4.20</td><td>33.8</td><td>14.0</td><td>22.2</td><td>3.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NJD</strong></td><td>0-5</td><td>4.00</td><td>25.0</td><td>9.8</td><td>19.4</td><td>3.6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      
+    </table>
+  </div>
+  
+  <div class="panel p-l10 scroll">
+
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>GA</th><th>SA</th><th>BLK</th><th>HIT</th><th>TK</th><th class="l">Tag</th></tr>
+      <tr class="Neutral"><td class="l"><strong>CAR</strong></td><td>8-2</td><td>2.10</td><td>22.4</td><td>11.4</td><td>18.1</td><td>4.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>EDM</strong></td><td>8-2</td><td>1.90</td><td>25.2</td><td>13.1</td><td>27.0</td><td>3.5</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>FLA</strong></td><td>7-1-2</td><td>2.90</td><td>28.5</td><td>11.8</td><td>28.8</td><td>3.3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>WSH</strong></td><td>8-2</td><td>2.30</td><td>22.3</td><td>13.3</td><td>20.0</td><td>5.1</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>SJS</strong></td><td>8-2</td><td>2.80</td><td>27.9</td><td>10.9</td><td>23.9</td><td>5.1</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BUF</strong></td><td>7-2-1</td><td>3.00</td><td>27.8</td><td>13.8</td><td>19.1</td><td>4.2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>OTT</strong></td><td>6-2-2</td><td>2.00</td><td>25.7</td><td>14.2</td><td>23.1</td><td>4.0</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NSH</strong></td><td>6-2-2</td><td>3.10</td><td>28.8</td><td>12.2</td><td>21.6</td><td>4.7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MTL</strong></td><td>5-2-3</td><td>3.10</td><td>28.3</td><td>15.1</td><td>23.8</td><td>4.3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYR</strong></td><td>6-3-1</td><td>3.40</td><td>28.0</td><td>14.7</td><td>22.0</td><td>3.7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>COL</strong></td><td>5-3-2</td><td>3.20</td><td>25.9</td><td>14.9</td><td>14.5</td><td>3.5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>UTA</strong></td><td>5-3-2</td><td>2.50</td><td>25.2</td><td>10.7</td><td>24.7</td><td>4.1</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WPG</strong></td><td>6-4</td><td>2.90</td><td>31.8</td><td>14.3</td><td>21.7</td><td>4.1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DET</strong></td><td>5-3-2</td><td>3.00</td><td>25.7</td><td>15.6</td><td>18.5</td><td>4.2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>MIN</strong></td><td>5-4-1</td><td>3.70</td><td>22.2</td><td>11.8</td><td>24.3</td><td>4.5</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VGK</strong></td><td>3-2-5</td><td>3.30</td><td>27.4</td><td>14.7</td><td>20.8</td><td>3.0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>5-4-1</td><td>3.10</td><td>24.9</td><td>10.9</td><td>21.9</td><td>3.2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYI</strong></td><td>5-4-1</td><td>3.00</td><td>30.5</td><td>13.3</td><td>22.0</td><td>4.7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LAK</strong></td><td>5-4-1</td><td>3.10</td><td>28.6</td><td>13.8</td><td>19.6</td><td>2.9</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CBJ</strong></td><td>5-4-1</td><td>4.20</td><td>28.5</td><td>11.4</td><td>15.5</td><td>3.7</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ANA</strong></td><td>5-4-1</td><td>3.20</td><td>26.3</td><td>13.5</td><td>22.8</td><td>2.7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>PHI</strong></td><td>5-4-1</td><td>2.40</td><td>27.9</td><td>13.4</td><td>21.9</td><td>4.3</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PIT</strong></td><td>5-4-1</td><td>3.60</td><td>28.8</td><td>15.2</td><td>14.1</td><td>4.3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CGY</strong></td><td>4-4-2</td><td>4.00</td><td>31.8</td><td>15.3</td><td>23.9</td><td>4.5</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TBL</strong></td><td>3-4-3</td><td>3.50</td><td>29.4</td><td>13.1</td><td>24.7</td><td>3.4</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>STL</strong></td><td>4-5-1</td><td>4.00</td><td>30.1</td><td>13.2</td><td>18.9</td><td>3.9</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SEA</strong></td><td>2-3-5</td><td>3.90</td><td>31.8</td><td>15.8</td><td>18.5</td><td>2.9</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NJD</strong></td><td>4-6</td><td>3.00</td><td>25.2</td><td>11.0</td><td>18.9</td><td>3.1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BOS</strong></td><td>3-7</td><td>3.80</td><td>29.7</td><td>14.9</td><td>21.6</td><td>3.5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TOR</strong></td><td>2-6-2</td><td>3.40</td><td>31.3</td><td>14.4</td><td>20.5</td><td>4.5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VAN</strong></td><td>3-7</td><td>2.90</td><td>26.2</td><td>12.5</td><td>20.4</td><td>3.5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CHI</strong></td><td>2-8</td><td>4.20</td><td>27.7</td><td>13.0</td><td>18.8</td><td>3.5</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      
+    </table>
+  </div>
+  
+  <div class="panel p-season scroll">
+
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>GA</th><th>SA</th><th>BLK</th><th>HIT</th><th>TK</th><th class="l">Tag</th></tr>
+      <tr class="Neutral"><td class="l"><strong>CAR</strong></td><td>30-6-3</td><td>2.18</td><td>22.6</td><td>12.5</td><td>19.5</td><td>4.6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>EDM</strong></td><td>29-9-4</td><td>2.69</td><td>26.6</td><td>13.1</td><td>25.0</td><td>3.9</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>MIN</strong></td><td>25-9-7</td><td>2.76</td><td>24.8</td><td>14.8</td><td>23.2</td><td>4.2</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>COL</strong></td><td>23-10-5</td><td>2.87</td><td>26.8</td><td>14.3</td><td>15.6</td><td>3.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>FLA</strong></td><td>24-11-5</td><td>2.88</td><td>26.1</td><td>11.1</td><td>30.4</td><td>3.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>OTT</strong></td><td>24-11-5</td><td>2.70</td><td>26.1</td><td>14.2</td><td>23.2</td><td>4.2</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NJD</strong></td><td>27-14</td><td>2.93</td><td>25.8</td><td>11.8</td><td>17.5</td><td>4.2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VGK</strong></td><td>21-9-11</td><td>3.02</td><td>26.0</td><td>14.2</td><td>21.5</td><td>3.9</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NSH</strong></td><td>21-10-9</td><td>2.98</td><td>28.9</td><td>14.5</td><td>20.4</td><td>4.3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>22-13-3</td><td>2.76</td><td>24.3</td><td>12.9</td><td>21.3</td><td>3.6</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>WSH</strong></td><td>22-15</td><td>3.24</td><td>25.4</td><td>15.0</td><td>20.6</td><td>4.3</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MTL</strong></td><td>20-13-8</td><td>3.00</td><td>27.2</td><td>14.0</td><td>23.0</td><td>4.2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BUF</strong></td><td>20-14-6</td><td>3.30</td><td>27.7</td><td>13.2</td><td>19.0</td><td>4.0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TBL</strong></td><td>20-14-6</td><td>3.15</td><td>25.8</td><td>12.5</td><td>24.0</td><td>3.3</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>UTA</strong></td><td>21-15-5</td><td>3.32</td><td>25.4</td><td>13.2</td><td>25.6</td><td>3.6</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYI</strong></td><td>19-14-7</td><td>2.90</td><td>29.3</td><td>13.4</td><td>21.9</td><td>4.0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYR</strong></td><td>21-16-3</td><td>3.12</td><td>27.8</td><td>14.5</td><td>25.8</td><td>3.9</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>STL</strong></td><td>21-16-4</td><td>3.32</td><td>30.1</td><td>13.4</td><td>20.0</td><td>3.9</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>WPG</strong></td><td>20-16-5</td><td>3.17</td><td>29.2</td><td>13.4</td><td>23.0</td><td>4.7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BOS</strong></td><td>21-18-1</td><td>3.15</td><td>28.5</td><td>14.3</td><td>21.4</td><td>3.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>SJS</strong></td><td>21-19-3</td><td>3.63</td><td>29.8</td><td>12.8</td><td>24.1</td><td>4.4</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LAK</strong></td><td>18-17-3</td><td>3.18</td><td>28.0</td><td>15.1</td><td>22.4</td><td>3.7</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SEA</strong></td><td>16-15-7</td><td>3.61</td><td>30.2</td><td>15.6</td><td>18.6</td><td>3.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CBJ</strong></td><td>19-18-2</td><td>3.33</td><td>28.4</td><td>13.1</td><td>19.9</td><td>4.3</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>ANA</strong></td><td>19-19-3</td><td>3.63</td><td>25.7</td><td>13.8</td><td>24.1</td><td>3.2</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>PHI</strong></td><td>15-19-7</td><td>3.15</td><td>27.5</td><td>14.2</td><td>22.5</td><td>4.2</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CGY</strong></td><td>16-20-4</td><td>3.50</td><td>29.9</td><td>15.2</td><td>21.9</td><td>3.8</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DET</strong></td><td>15-20-5</td><td>3.12</td><td>25.4</td><td>14.7</td><td>22.8</td><td>4.1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PIT</strong></td><td>15-21-3</td><td>3.64</td><td>27.9</td><td>13.9</td><td>13.7</td><td>4.0</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CHI</strong></td><td>14-22-2</td><td>3.79</td><td>29.5</td><td>12.5</td><td>18.2</td><td>3.8</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TOR</strong></td><td>13-22-7</td><td>3.36</td><td>29.4</td><td>14.3</td><td>22.1</td><td>4.1</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VAN</strong></td><td>9-31-2</td><td>4.07</td><td>29.5</td><td>12.7</td><td>24.3</td><td>3.9</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      
+    </table>
+  </div>
+  
+</div>
+
+
+<h3>Goaltending · tag based on save percentage</h3>
+<div class="tabs">
+  <input type="radio" name="t3" id="t3-l5" class="i-l5" checked><label for="t3-l5">Last 5</label><input type="radio" name="t3" id="t3-l10" class="i-l10" ><label for="t3-l10">Last 10</label><input type="radio" name="t3" id="t3-season" class="i-season" ><label for="t3-season">Season</label>
+  
+  <div class="panel p-l5 scroll">
+
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>SV%</th><th>SHOTS</th><th>GA</th><th>MOST STARTS</th><th class="l">Tag</th></tr>
+      <tr class="Neutral"><td class="l"><strong>CAR</strong></td><td>4-1</td><td>0.877</td><td>22.8</td><td>3.00</td><td>P. Kochetkov (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>EDM</strong></td><td>4-1</td><td>0.922</td><td>28.2</td><td>2.40</td><td>D. Levi (3)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>FLA</strong></td><td>4-1</td><td>0.907</td><td>28.0</td><td>2.80</td><td>J. Markstrom (4)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NSH</strong></td><td>3-0-2</td><td>0.921</td><td>30.2</td><td>2.60</td><td>J. Saros (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>WSH</strong></td><td>4-1</td><td>0.908</td><td>23.8</td><td>2.60</td><td>L. Thompson (5)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SJS</strong></td><td>4-1</td><td>0.919</td><td>27.2</td><td>2.20</td><td>A. Nedeljkovic (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LAK</strong></td><td>4-1</td><td>0.929</td><td>28.0</td><td>2.40</td><td>A. Forsberg (4)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>COL</strong></td><td>3-1-1</td><td>0.879</td><td>29.8</td><td>3.60</td><td>S. Wedgewood (3)</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MTL</strong></td><td>3-1-1</td><td>0.900</td><td>30.0</td><td>3.00</td><td>J. Fowler (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BUF</strong></td><td>3-1-1</td><td>0.912</td><td>29.4</td><td>3.20</td><td>C. Ellis (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYR</strong></td><td>3-1-1</td><td>0.880</td><td>26.6</td><td>3.40</td><td>J. Korpisalo (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CBJ</strong></td><td>3-1-1</td><td>0.871</td><td>27.8</td><td>3.80</td><td>J. Greaves (3)</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VGK</strong></td><td>2-1-2</td><td>0.917</td><td>29.0</td><td>2.80</td><td>A. Hill (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYI</strong></td><td>3-2</td><td>0.900</td><td>28.0</td><td>3.00</td><td>S. Varlamov (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>STL</strong></td><td>3-2</td><td>0.898</td><td>29.4</td><td>3.40</td><td>J. Hofer (4)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>WPG</strong></td><td>3-2</td><td>0.901</td><td>30.2</td><td>3.20</td><td>S. Skinner (5)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DET</strong></td><td>3-2</td><td>0.907</td><td>28.0</td><td>2.80</td><td>M. Postava (4)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>MIN</strong></td><td>2-2-1</td><td>0.819</td><td>23.2</td><td>4.20</td><td>J. Wallstedt (3)</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>OTT</strong></td><td>2-2-1</td><td>0.894</td><td>26.4</td><td>3.00</td><td>L. Ullmark (4)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>2-2-1</td><td>0.881</td><td>26.8</td><td>3.40</td><td>J. Oettinger (4)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>UTA</strong></td><td>2-2-1</td><td>0.901</td><td>24.2</td><td>2.80</td><td>K. Vejmelka (5)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>PHI</strong></td><td>2-2-1</td><td>0.924</td><td>28.8</td><td>2.60</td><td>J. Woll (3)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CGY</strong></td><td>2-2-1</td><td>0.901</td><td>30.4</td><td>3.00</td><td>D. Wolf (4)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BOS</strong></td><td>2-3</td><td>0.900</td><td>28.0</td><td>3.20</td><td>M. DiPietro (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SEA</strong></td><td>1-2-2</td><td>0.871</td><td>28.0</td><td>3.80</td><td>P. Grubauer (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>ANA</strong></td><td>2-3</td><td>0.899</td><td>27.6</td><td>3.00</td><td>V. Husso (3)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CHI</strong></td><td>2-3</td><td>0.860</td><td>24.2</td><td>3.80</td><td>S. Knight (3)</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VAN</strong></td><td>2-3</td><td>0.933</td><td>27.0</td><td>1.80</td><td>L. Meriläinen (4)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PIT</strong></td><td>1-3-1</td><td>0.845</td><td>32.2</td><td>5.20</td><td>S. Murashov (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TOR</strong></td><td>1-3-1</td><td>0.897</td><td>29.2</td><td>3.40</td><td>S. Bobrovsky (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TBL</strong></td><td>0-3-2</td><td>0.898</td><td>33.4</td><td>4.20</td><td>A. Vasilevskiy (3)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NJD</strong></td><td>0-5</td><td>0.840</td><td>25.0</td><td>4.00</td><td>C. Hellebuyck (4)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      
+    </table>
+  </div>
+  
+  <div class="panel p-l10 scroll">
+
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>SV%</th><th>SHOTS</th><th>GA</th><th>MOST STARTS</th><th class="l">Tag</th></tr>
+      <tr class="Neutral"><td class="l"><strong>CAR</strong></td><td>8-2</td><td>0.910</td><td>22.3</td><td>2.10</td><td>P. Kochetkov (6)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>EDM</strong></td><td>8-2</td><td>0.928</td><td>25.1</td><td>1.90</td><td>D. Levi (7)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>FLA</strong></td><td>7-1-2</td><td>0.905</td><td>28.4</td><td>2.90</td><td>J. Markstrom (8)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>WSH</strong></td><td>8-2</td><td>0.909</td><td>22.0</td><td>2.30</td><td>L. Thompson (10)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SJS</strong></td><td>8-2</td><td>0.900</td><td>27.9</td><td>2.80</td><td>Y. Askarov (5)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BUF</strong></td><td>7-2-1</td><td>0.902</td><td>27.6</td><td>3.00</td><td>C. Ellis (6)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>OTT</strong></td><td>6-2-2</td><td>0.926</td><td>25.6</td><td>2.00</td><td>L. Ullmark (8)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NSH</strong></td><td>6-2-2</td><td>0.896</td><td>28.8</td><td>3.10</td><td>J. Saros (8)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MTL</strong></td><td>5-2-3</td><td>0.894</td><td>28.2</td><td>3.10</td><td>J. Fowler (5)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYR</strong></td><td>6-3-1</td><td>0.888</td><td>27.8</td><td>3.40</td><td>D. Garand (5)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>COL</strong></td><td>5-3-2</td><td>0.880</td><td>25.9</td><td>3.20</td><td>S. Wedgewood (5)</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>UTA</strong></td><td>5-3-2</td><td>0.908</td><td>25.0</td><td>2.50</td><td>K. Vejmelka (9)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>WPG</strong></td><td>6-4</td><td>0.912</td><td>31.7</td><td>2.90</td><td>S. Skinner (7)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DET</strong></td><td>5-3-2</td><td>0.891</td><td>25.6</td><td>3.00</td><td>M. Postava (6)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>MIN</strong></td><td>5-4-1</td><td>0.837</td><td>22.1</td><td>3.70</td><td>J. Wallstedt (6)</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VGK</strong></td><td>3-2-5</td><td>0.893</td><td>27.2</td><td>3.30</td><td>A. Hill (6)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>5-4-1</td><td>0.883</td><td>24.7</td><td>3.10</td><td>J. Oettinger (8)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYI</strong></td><td>5-4-1</td><td>0.908</td><td>30.3</td><td>3.00</td><td>I. Sorokin (5)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LAK</strong></td><td>5-4-1</td><td>0.908</td><td>28.3</td><td>3.10</td><td>A. Forsberg (6)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CBJ</strong></td><td>5-4-1</td><td>0.859</td><td>28.3</td><td>4.20</td><td>J. Greaves (6)</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>ANA</strong></td><td>5-4-1</td><td>0.882</td><td>26.2</td><td>3.20</td><td>V. Husso (7)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>PHI</strong></td><td>5-4-1</td><td>0.921</td><td>27.7</td><td>2.40</td><td>J. Woll (8)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PIT</strong></td><td>5-4-1</td><td>0.881</td><td>28.6</td><td>3.60</td><td>S. Murashov (6)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CGY</strong></td><td>4-4-2</td><td>0.874</td><td>31.8</td><td>4.00</td><td>D. Wolf (6)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TBL</strong></td><td>3-4-3</td><td>0.903</td><td>29.0</td><td>3.50</td><td>A. Vasilevskiy (5)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>STL</strong></td><td>4-5-1</td><td>0.883</td><td>29.8</td><td>4.00</td><td>J. Hofer (8)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SEA</strong></td><td>2-3-5</td><td>0.880</td><td>31.7</td><td>3.90</td><td>P. Grubauer (6)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NJD</strong></td><td>4-6</td><td>0.881</td><td>25.2</td><td>3.00</td><td>C. Hellebuyck (8)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BOS</strong></td><td>3-7</td><td>0.881</td><td>29.4</td><td>3.80</td><td>J. Swayman (5)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TOR</strong></td><td>2-6-2</td><td>0.903</td><td>31.0</td><td>3.40</td><td>A. Stolarz (6)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VAN</strong></td><td>3-7</td><td>0.900</td><td>25.9</td><td>2.90</td><td>L. Meriläinen (7)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CHI</strong></td><td>2-8</td><td>0.867</td><td>27.1</td><td>4.20</td><td>S. Knight (6)</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      
+    </table>
+  </div>
+  
+  <div class="panel p-season scroll">
+
+    <table>
+      <tr><th class="l">Team</th><th>Record</th><th>SV%</th><th>SHOTS</th><th>GA</th><th>MOST STARTS</th><th class="l">Tag</th></tr>
+      <tr class="Neutral"><td class="l"><strong>CAR</strong></td><td>30-6-3</td><td>0.907</td><td>22.6</td><td>2.18</td><td>P. Kochetkov (23)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>EDM</strong></td><td>29-9-4</td><td>0.907</td><td>26.5</td><td>2.69</td><td>D. Levi (25)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>MIN</strong></td><td>25-9-7</td><td>0.892</td><td>24.8</td><td>2.76</td><td>J. Wallstedt (32)</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>COL</strong></td><td>23-10-5</td><td>0.898</td><td>26.7</td><td>2.87</td><td>M. Blackwood (19)</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>FLA</strong></td><td>24-11-5</td><td>0.896</td><td>26.0</td><td>2.88</td><td>J. Markstrom (25)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>OTT</strong></td><td>24-11-5</td><td>0.904</td><td>25.9</td><td>2.70</td><td>L. Ullmark (25)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NJD</strong></td><td>27-14</td><td>0.889</td><td>25.7</td><td>2.93</td><td>C. Hellebuyck (23)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VGK</strong></td><td>21-9-11</td><td>0.894</td><td>25.9</td><td>3.02</td><td>C. Hart (21)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NSH</strong></td><td>21-10-9</td><td>0.901</td><td>28.9</td><td>2.98</td><td>J. Saros (29)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DAL</strong></td><td>22-13-3</td><td>0.896</td><td>24.1</td><td>2.76</td><td>J. Oettinger (29)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>WSH</strong></td><td>22-15</td><td>0.885</td><td>25.1</td><td>3.24</td><td>L. Thompson (30)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>MTL</strong></td><td>20-13-8</td><td>0.894</td><td>27.0</td><td>3.00</td><td>J. Fowler (24)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BUF</strong></td><td>20-14-6</td><td>0.888</td><td>27.6</td><td>3.30</td><td>U. Luukkonen (21)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TBL</strong></td><td>20-14-6</td><td>0.893</td><td>25.5</td><td>3.15</td><td>A. Vasilevskiy (28)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>UTA</strong></td><td>21-15-5</td><td>0.880</td><td>25.2</td><td>3.32</td><td>K. Vejmelka (28)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYI</strong></td><td>19-14-7</td><td>0.910</td><td>29.1</td><td>2.90</td><td>I. Sorokin (26)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>NYR</strong></td><td>21-16-3</td><td>0.896</td><td>27.5</td><td>3.12</td><td>D. Garand (21)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>STL</strong></td><td>21-16-4</td><td>0.897</td><td>29.9</td><td>3.32</td><td>J. Hofer (30)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>WPG</strong></td><td>20-16-5</td><td>0.896</td><td>29.1</td><td>3.17</td><td>S. Skinner (28)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>BOS</strong></td><td>21-18-1</td><td>0.896</td><td>28.2</td><td>3.15</td><td>J. Swayman (27)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SJS</strong></td><td>21-19-3</td><td>0.887</td><td>29.6</td><td>3.63</td><td>Y. Askarov (26)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>LAK</strong></td><td>18-17-3</td><td>0.898</td><td>27.7</td><td>3.18</td><td>D. Kuemper (21)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>SEA</strong></td><td>16-15-7</td><td>0.884</td><td>30.1</td><td>3.61</td><td>P. Grubauer (18)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CBJ</strong></td><td>19-18-2</td><td>0.889</td><td>28.2</td><td>3.33</td><td>J. Greaves (20)</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>ANA</strong></td><td>19-19-3</td><td>0.864</td><td>25.5</td><td>3.63</td><td>L. Dostal (19)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Hot"><td class="l"><strong>PHI</strong></td><td>15-19-7</td><td>0.893</td><td>27.3</td><td>3.15</td><td>J. Woll (24)</td><td class="l"><span class="tag Hot">Hot</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>CGY</strong></td><td>16-20-4</td><td>0.888</td><td>29.8</td><td>3.50</td><td>D. Wolf (22)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>DET</strong></td><td>15-20-5</td><td>0.885</td><td>25.2</td><td>3.12</td><td>J. Gibson (18)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>PIT</strong></td><td>15-21-3</td><td>0.879</td><td>27.6</td><td>3.64</td><td>A. Silovs (22)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Cold"><td class="l"><strong>CHI</strong></td><td>14-22-2</td><td>0.883</td><td>29.2</td><td>3.79</td><td>S. Knight (28)</td><td class="l"><span class="tag Cold">Cold</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>TOR</strong></td><td>13-22-7</td><td>0.895</td><td>29.2</td><td>3.36</td><td>S. Bobrovsky (21)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      <tr class="Neutral"><td class="l"><strong>VAN</strong></td><td>9-31-2</td><td>0.871</td><td>29.2</td><td>4.07</td><td>L. Meriläinen (27)</td><td class="l"><span class="tag Neutral">Neutral</span></td></tr>
+      
+    </table>
+  </div>
+  
+</div>
+
+
+
+<h2 id="insights">Table Insights</h2>
+
+<div class="ins Hot">
+  <strong>DET</strong> Offense <span class="tag Hot">Hot</span><br>
+  Detroit is scoring 3.80 goals per game over its last 10 games, well above its season average of 2.80. The team has gone 5-3-2 in that span.
+</div>
+
+<div class="ins Cold">
+  <strong>NJD</strong> Offense <span class="tag Cold">Cold</span><br>
+  New Jersey is scoring 2.90 goals per game over its last 10 games, down from its season average of 3.80. The team has gone 4-6 in that stretch.
+</div>
+
+<div class="ins Cold">
+  <strong>COL</strong> Offense <span class="tag Cold">Cold</span><br>
+  Colorado is scoring 3.10 goals per game over its last 10 games, below its season average of 3.87. The team has gone 5-3-2 in that span despite the offensive dip.
+</div>
+
+<div class="ins Cold">
+  <strong>MIN</strong> Defense <span class="tag Cold">Cold</span><br>
+  Minnesota is allowing 3.70 goals per game over its last 10 games, well above its season average of 2.76. The team has gone 5-4-1 in that stretch.
+</div>
+
+<div class="ins Hot">
+  <strong>WSH</strong> Defense <span class="tag Hot">Hot</span><br>
+  Washington is allowing 2.30 goals per game over its last 10 games, down from its season average of 3.24. The team has gone 8-2 in that span.
+</div>
+
+<div class="ins Cold">
+  <strong>CBJ</strong> Defense <span class="tag Cold">Cold</span><br>
+  Columbus is allowing 4.20 goals per game over its last 10 games, well above its season average of 3.33. The team has gone 5-4-1 in that stretch.
+</div>
+
+<div class="ins Cold">
+  <strong>MIN</strong> Goaltending <span class="tag Cold">Cold</span><br>
+  Minnesota goaltenders are posting a .837 save percentage over the last 10 games, well below the team&#39;s season mark of .892. The team has gone 5-4-1 in that span.
+</div>
+
+<div class="ins Cold">
+  <strong>CBJ</strong> Goaltending <span class="tag Cold">Cold</span><br>
+  Columbus goaltenders are posting a .859 save percentage over the last 10 games, below the team&#39;s season mark of .889. The team has gone 5-4-1 in that stretch.
+</div>
+
+<div class="ins Hot">
+  <strong>UTA</strong> Goaltending <span class="tag Hot">Hot</span><br>
+  Utah goaltenders are posting a .908 save percentage over the last 10 games, above the team&#39;s season mark of .880. The team has gone 5-3-2 in that span.
+</div>
+
+
+<h2 id="injuries">Injury Log</h2>
+<div class="note">Latest ESPN report for teams playing the next day. <span class="new">New</span> means added or changed since the report before. Return dates are ESPN estimates.</div>
+<div class="scroll">
+<table>
+  <tr><th class="l">Player</th><th class="l">Team</th><th class="l">Status</th><th class="l">Injury</th><th>Est. return</th></tr>
+  <tr><td class="l">Casey DeSmith <span class="ph">G</span> <span class="new">New</span></td><td class="l">DAL</td><td class="l">Day-To-Day</td><td class="l">Personal</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Brandon Hagel <span class="ph">LW</span> <span class="new">New</span></td><td class="l">TBL</td><td class="l">Day-To-Day</td><td class="l">Lower Body</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Charle-Edouard D&#39;Astous <span class="ph">D</span> <span class="new">New</span></td><td class="l">TBL</td><td class="l">Day-To-Day</td><td class="l">Undisclosed</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Jake Guentzel <span class="ph">C</span> <span class="new">New</span></td><td class="l">TBL</td><td class="l">Day-To-Day</td><td class="l">Head</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Nikita Kucherov <span class="ph">RW</span> <span class="new">New</span></td><td class="l">TBL</td><td class="l">Suspension</td><td class="l">Suspension</td><td>2027-01-30</td></tr>
+  <tr><td class="l">Rasmus Andersson <span class="ph">D</span> <span class="new">New</span></td><td class="l">VGK</td><td class="l">Day-To-Day</td><td class="l">Lower Body</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Victor Olofsson <span class="ph">LW</span> <span class="new">New</span></td><td class="l">VGK</td><td class="l">Day-To-Day</td><td class="l">Undisclosed</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Dmitri Voronkov <span class="ph">LW</span></td><td class="l">CBJ</td><td class="l">Out</td><td class="l">Lower Body</td><td>2027-01-07</td></tr>
+  <tr><td class="l">Kevin Bahl <span class="ph">D</span></td><td class="l">CGY</td><td class="l">Injured Reserve</td><td class="l">Achilles</td><td>2027-09-15</td></tr>
+  <tr><td class="l">Mackenzie Blackwood <span class="ph">G</span></td><td class="l">COL</td><td class="l">Injured Reserve</td><td class="l">Ankle</td><td>2027-01-16</td></tr>
+  <tr><td class="l">Trent Miner <span class="ph">G</span></td><td class="l">COL</td><td class="l">Out</td><td class="l">Lower Body</td><td>2027-09-15</td></tr>
+  <tr><td class="l">Jason Robertson <span class="ph">LW</span></td><td class="l">DAL</td><td class="l">Injured Reserve</td><td class="l">Lower Body</td><td>2027-01-15</td></tr>
+  <tr><td class="l">Matt Duchene <span class="ph">C</span></td><td class="l">DAL</td><td class="l">Injured Reserve</td><td class="l">Abdomen</td><td>2027-01-12</td></tr>
+  <tr><td class="l">Mikko Rantanen <span class="ph">RW</span></td><td class="l">DAL</td><td class="l">Injured Reserve</td><td class="l">Finger</td><td>2027-02-08</td></tr>
+  <tr><td class="l">Radek Faksa <span class="ph">C</span></td><td class="l">DAL</td><td class="l">Injured Reserve</td><td class="l">Lower Body</td><td>2027-02-08</td></tr>
+  <tr><td class="l">Tyler Seguin <span class="ph">C</span></td><td class="l">DAL</td><td class="l">Injured Reserve</td><td class="l">Lower Body</td><td>2027-01-06</td></tr>
+  <tr><td class="l">Mason Appleton <span class="ph">C</span></td><td class="l">DET</td><td class="l">Injured Reserve</td><td class="l">Undisclosed</td><td>2027-01-07</td></tr>
+  <tr><td class="l">Samuel Montembeault <span class="ph">G</span></td><td class="l">DET</td><td class="l">Injured Reserve</td><td class="l">Lower Body</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Viktor Arvidsson <span class="ph">LW</span></td><td class="l">DET</td><td class="l">Injured Reserve</td><td class="l">Upper Body</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Dylan Larkin <span class="ph">C</span></td><td class="l">MTL</td><td class="l">Injured Reserve</td><td class="l">Lower Body</td><td>2027-02-13</td></tr>
+  <tr><td class="l">Ivan Demidov <span class="ph">RW</span></td><td class="l">MTL</td><td class="l">Injured Reserve</td><td class="l">Ankle</td><td>2027-01-30</td></tr>
+  <tr><td class="l">Juraj Slafkovský <span class="ph">LW</span></td><td class="l">MTL</td><td class="l">Out</td><td class="l">Lower Body</td><td>2027-02-13</td></tr>
+  <tr><td class="l">Kaiden Guhle <span class="ph">D</span></td><td class="l">MTL</td><td class="l">Injured Reserve</td><td class="l">Upper Body</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Aidan Thompson <span class="ph">C</span></td><td class="l">NYR</td><td class="l">Injured Reserve</td><td class="l">Undisclosed</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Alberts Smits <span class="ph">D</span></td><td class="l">NYR</td><td class="l">Injured Reserve</td><td class="l">Upper Body</td><td>2027-01-30</td></tr>
+  <tr><td class="l">Eeli Tolvanen <span class="ph">RW</span></td><td class="l">NYR</td><td class="l">Injured Reserve</td><td class="l">Lower Body</td><td>2027-04-06</td></tr>
+  <tr><td class="l">Warren Foegele <span class="ph">LW</span></td><td class="l">OTT</td><td class="l">Injured Reserve</td><td class="l">Jaw</td><td>2027-01-18</td></tr>
+  <tr><td class="l">William Eklund <span class="ph">LW</span></td><td class="l">OTT</td><td class="l">Injured Reserve</td><td class="l">Ankle</td><td>2027-01-12</td></tr>
+  <tr><td class="l">Blake Lizotte <span class="ph">C</span></td><td class="l">PIT</td><td class="l">Injured Reserve</td><td class="l">Lower Body</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Egor Chinakhov <span class="ph">RW</span></td><td class="l">PIT</td><td class="l">Injured Reserve</td><td class="l">Lower Body</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Owen Pickering <span class="ph">D</span></td><td class="l">PIT</td><td class="l">Out</td><td class="l">Shoulder</td><td>2027-09-15</td></tr>
+  <tr><td class="l">Rickard Rakell <span class="ph">RW</span></td><td class="l">PIT</td><td class="l">Injured Reserve</td><td class="l">Upper Body</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Samuel Girard <span class="ph">D</span></td><td class="l">PIT</td><td class="l">Injured Reserve</td><td class="l">Lower Body</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Dillon Dube <span class="ph">C</span></td><td class="l">STL</td><td class="l">Injured Reserve</td><td class="l">Neck</td><td>2027-01-02</td></tr>
+  <tr><td class="l">Conor Geekie <span class="ph">C</span></td><td class="l">TBL</td><td class="l">Injured Reserve</td><td class="l">Shoulder</td><td>2027-03-30</td></tr>
+  <tr><td class="l">Emil Lilleberg <span class="ph">D</span></td><td class="l">TBL</td><td class="l">Injured Reserve</td><td class="l">Lower Body</td><td>2027-01-26</td></tr>
+  <tr><td class="l">Pontus Holmberg <span class="ph">RW</span></td><td class="l">TBL</td><td class="l">Injured Reserve</td><td class="l">Lower Body</td><td>2027-01-02</td></tr>
+  <tr><td class="l">Sam O&#39;Reilly <span class="ph">RW</span></td><td class="l">TBL</td><td class="l">Injured Reserve</td><td class="l">Upper Body</td><td>2027-01-14</td></tr>
+  <tr><td class="l">Yanni Gourde <span class="ph">C</span></td><td class="l">TBL</td><td class="l">Injured Reserve</td><td class="l">Lower Body</td><td>2027-01-09</td></tr>
+  <tr><td class="l">Maveric Lamoureux <span class="ph">D</span></td><td class="l">UTA</td><td class="l">Injured Reserve</td><td class="l">Shoulder</td><td>2027-02-12</td></tr>
+  <tr><td class="l">Michael Carcone <span class="ph">LW</span></td><td class="l">UTA</td><td class="l">Injured Reserve</td><td class="l">Upper Body</td><td>2027-03-21</td></tr>
+  <tr><td class="l">Brett Howden <span class="ph">C</span></td><td class="l">VGK</td><td class="l">Injured Reserve</td><td class="l">Arm</td><td>2027-01-07</td></tr>
+  <tr><td class="l">Gabriel Vilardi <span class="ph">C</span></td><td class="l">WPG</td><td class="l">Injured Reserve</td><td class="l">Undisclosed</td><td>2026-12-31</td></tr>
+  <tr><td class="l">Boone Jenner <span class="ph">C</span></td><td class="l">WSH</td><td class="l">Injured Reserve</td><td class="l">Finger</td><td>2027-01-12</td></tr>
+  
+</table>
+</div>
+
+<a class="tracker" href="https://tracker-web-production-140c6150.up.railway.app/nhl">Open the NHL stat tracker →</a>
+
+</div>
+<footer>Game data from the NHL and injuries from ESPN, via <a href="https://github.com/sportsdataverse/sportsdataverse-data">SportsDataverse</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Team tables and tags are calculated by Compass from that data.</footer>
+</div>
+</body>
+</html>
